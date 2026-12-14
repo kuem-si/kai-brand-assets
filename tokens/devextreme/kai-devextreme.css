@@ -1,0 +1,359 @@
+/* KAI DevExtreme 26.1.6 widget layer (Generic base). APPROVED in ADR 0020; the rules carried over from
+   kai-layer.css keep their earlier approvals (ADR 0006, 0013, 0014). Values come ONLY from --kai-* tokens, so this one file
+   serves light, dark, light-HC and dark-HC; the mode-specific base comes from the ThemeBuilder theme in layer(dx)
+   (themebuilder/kai-variables.mjs). DevExtreme's JavaScript is never patched: everything here is CSS on DevExtreme's
+   documented class names, verified against real renders in integrations/web/catalog.mjs.
+   Load order, declared once before any stylesheet:  @layer shell, dx, kai, overrides;  No unscoped !important. */
+@layer kai {
+  /* ---------- Type ----------
+     The typeface comes from ThemeBuilder ($base-font-family). Do not set font-family on .dx-widget here: layer(kai) beats
+     every dx rule, so it would also replace DevExtreme's icon font on icon-only parts (seen on Gallery nav buttons). */
+
+  /* ---------- Focus: one visible ring in the focus-ring token for every focusable DevExtreme part (WCAG 2.4.7, 2.4.11) ---------- */
+  .dx-state-focused.dx-button, .dx-texteditor.dx-state-focused, .dx-checkbox.dx-state-focused .dx-checkbox-icon,
+  .dx-radiobutton.dx-state-focused .dx-radiobutton-icon, .dx-switch.dx-state-focused .dx-switch-container,
+  .dx-buttongroup .dx-button.dx-state-focused, .dx-tab.dx-state-focused, .dx-tabs.dx-state-focused .dx-tab-selected,
+  .dx-list .dx-list-item.dx-state-focused, .dx-treeview-item.dx-state-focused, .dx-treeview-node.dx-state-focused > .dx-treeview-item,
+  .dx-menu-item.dx-state-focused, .dx-context-menu .dx-menu-item.dx-state-focused, .dx-accordion-item.dx-state-focused > .dx-accordion-item-title,
+  .dx-slider.dx-state-focused .dx-slider-handle, .dx-rangeslider.dx-state-focused .dx-slider-handle.dx-state-focused,
+  .dx-calendar.dx-state-focused .dx-calendar-cell.dx-calendar-contoured-date, .dx-tag.dx-state-focused .dx-tag-content,
+  .dx-tile.dx-state-focused, .dx-gallery.dx-state-focused .dx-gallery-indicator-item-selected, .dx-pagination .dx-page.dx-state-focused,
+  .dx-pagination .dx-page-size.dx-state-focused, .dx-scheduler-work-space.dx-state-focused .dx-scheduler-focused-cell,
+  .dx-step.dx-state-focused .dx-step-indicator, .dx-splitter-item + .dx-resize-handle.dx-state-focused, .dx-fileuploader.dx-state-focused .dx-fileuploader-button,
+  .dx-htmleditor.dx-state-focused, .dx-drop-down-button.dx-state-focused, .dx-colorview-container-row .dx-state-focused,
+  .dx-stepper .dx-step.dx-state-focused .dx-step-indicator, .dx-cardview-card.dx-state-focused, .dx-chat-messagebox .dx-texteditor.dx-state-focused {
+    outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: 2px; }
+  /* Containers that take focus themselves (catalogue finding 2026-11-16: List, ScrollView, TileView, MultiView, Slider handle,
+     Pagination showed no indicator after Tab). */
+  .dx-list.dx-state-focused, .dx-scrollview.dx-state-focused, .dx-tileview.dx-state-focused, .dx-multiview.dx-state-focused,
+  .dx-slider-handle.dx-state-focused, .dx-pagination .dx-page:focus-visible, .dx-pagination .dx-page-size:focus-visible,
+  .dx-pagination .dx-navigate-button:focus-visible, .dx-pagination .dx-page.dx-state-focused, .dx-pagination .dx-page-size.dx-state-focused {
+    outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: 2px; }
+  /* Scroll containers that take focus themselves (List content, ScrollView, PivotGrid field areas): ring drawn inside, as the parent clips. */
+  .dx-scrollview-content.dx-state-focused, .dx-scrollable-container:focus-visible, .dx-area-fields:focus-visible, .dx-area-fields.dx-state-focused {
+    outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: calc(-1 * var(--kai-border-width-focus)); }
+  .dx-list .dx-list-item.dx-state-focused, .dx-treeview-item.dx-state-focused, .dx-menu-item.dx-state-focused, .dx-tab.dx-state-focused,
+  .dx-context-menu .dx-menu-item.dx-state-focused, .dx-accordion-item.dx-state-focused > .dx-accordion-item-title { outline-offset: -2px; }
+  /* DataGrid keyboard-focus overlay: DevExtreme derives its border from $base-accent; KAI draws every focus indicator in the
+     focus-ring token (governance universal.focus-visible; re-audit round 3, finding 10). */
+  .dx-datagrid-focus-overlay, .dx-treelist-focus-overlay, .dx-pivotgrid .dx-focus-overlay { border-color: var(--kai-color-focus-ring); border-width: var(--kai-border-width-focus); }
+  .dx-calendar-cell.dx-calendar-contoured-date, .dx-calendar.dx-state-focused .dx-calendar-cell.dx-calendar-contoured-date { box-shadow: none; }
+
+  /* ---------- Buttons ---------- */
+  .dx-button { border-radius: var(--kai-radius-control); }
+  .dx-button-mode-contained.dx-button-default { background-color: var(--kai-color-action-primary); color: var(--kai-color-text-on-action); }
+  .dx-button-mode-contained.dx-button-default.dx-state-hover { background-color: var(--kai-color-action-primary-hover); }
+  .dx-button-mode-contained.dx-button-default.dx-state-active { background-color: var(--kai-color-action-primary-pressed); }
+  .dx-button-mode-contained.dx-button-default .dx-icon { color: var(--kai-color-text-on-action); }
+  .dx-button-mode-outlined.dx-button-normal, .dx-button-mode-contained.dx-button-normal { border-color: var(--kai-color-border-strong); } /* >= 3:1, WCAG 1.4.11 */
+  .dx-button-mode-outlined.dx-button-default { border-color: var(--kai-color-action-primary); color: var(--kai-color-text-link); }
+  .dx-button-mode-outlined.dx-button-default .dx-icon, .dx-button-mode-text.dx-button-default .dx-icon { color: var(--kai-color-text-link); }
+  .dx-button-mode-text.dx-button-default { color: var(--kai-color-text-link); }
+  .dx-button-mode-outlined.dx-button-danger, .dx-button-mode-text.dx-button-danger { color: var(--kai-color-status-critical-fg); }
+  .dx-button-mode-outlined.dx-button-danger { border-color: var(--kai-color-status-critical-fg); }
+  .dx-button-mode-outlined.dx-button-danger .dx-icon, .dx-button-mode-text.dx-button-danger .dx-icon { color: var(--kai-color-status-critical-fg); }
+  .dx-button-mode-outlined.dx-button-success, .dx-button-mode-text.dx-button-success { color: var(--kai-color-status-success-fg); }
+  .dx-button-mode-outlined.dx-button-success { border-color: var(--kai-color-status-success-fg); }
+  .dx-button-mode-outlined.dx-button-success .dx-icon, .dx-button-mode-text.dx-button-success .dx-icon { color: var(--kai-color-status-success-fg); }
+  .dx-button-mode-contained.dx-button-danger .dx-icon, .dx-button-mode-contained.dx-button-success .dx-icon { color: var(--kai-color-text-on-action); }
+  .dx-button-mode-text.dx-button-normal.dx-state-hover, .dx-button-mode-outlined.dx-button-normal.dx-state-hover { background-color: var(--kai-color-bg-sunken); }
+  /* Selected toggle buttons (ButtonGroup): selection surface plus an inset rule, never colour alone. */
+  .dx-buttongroup .dx-button.dx-item-selected { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); box-shadow: inset 0 -3px 0 var(--kai-color-selection-rule); }
+  .dx-buttongroup .dx-button.dx-item-selected .dx-icon { color: var(--kai-color-text-default); }
+  .dx-buttongroup .dx-button-mode-outlined { border-color: var(--kai-color-border-strong); }
+  .dx-dropdownbutton-action.dx-button, .dx-dropdownbutton-toggle.dx-button { border-color: var(--kai-color-border-strong); }
+  .dx-speeddialaction .dx-button, .dx-fa-button { background-color: var(--kai-color-action-primary); color: var(--kai-color-text-on-action); }
+  .dx-fa-button .dx-icon, .dx-fa-button-label { color: var(--kai-color-text-on-action); }
+
+  /* ---------- Text editors (TextBox, NumberBox, TextArea, Autocomplete, drop-down editors, DateRangeBox) ---------- */
+  .dx-texteditor.dx-editor-outlined, .dx-texteditor.dx-editor-filled { border-color: var(--kai-color-border-strong); } /* >= 3:1, WCAG 1.4.11 */
+  .dx-texteditor.dx-editor-outlined.dx-state-hover { border-color: var(--kai-color-text-default); }
+  .dx-texteditor.dx-state-focused.dx-editor-outlined { border-color: var(--kai-color-focus-ring); }
+  .dx-placeholder, .dx-texteditor-label .dx-label, .dx-texteditor-label .dx-label span { color: var(--kai-color-text-muted); }
+  .dx-texteditor.dx-state-readonly.dx-editor-outlined { border-style: dashed; }
+  .dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget { opacity: 1; }
+  .dx-state-disabled .dx-texteditor-input, .dx-state-disabled.dx-texteditor .dx-texteditor-input, .dx-state-disabled .dx-button-text, .dx-state-disabled .dx-icon,
+  .dx-state-disabled .dx-checkbox-text, .dx-state-disabled .dx-radiobutton, .dx-state-disabled .dx-switch-handle, .dx-state-disabled.dx-tab, .dx-list-item.dx-state-disabled,
+  .dx-state-disabled .dx-placeholder, .dx-state-disabled .dx-texteditor-label .dx-label span { color: var(--kai-color-text-disabled); }
+  .dx-state-disabled.dx-texteditor, .dx-state-disabled.dx-button-mode-contained, .dx-state-disabled .dx-checkbox-icon, .dx-state-disabled .dx-radiobutton-icon { background-color: var(--kai-color-bg-sunken); border-color: var(--kai-color-border-subtle); }
+  .dx-state-disabled.dx-button-mode-contained.dx-button-default { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-disabled); }
+  /* v1.5 (APPROVED, ADR 0013): invalid editors keep the critical border and show their message below the field
+     (validationMessageMode: 'always'), never only an icon. Form errors use critical status tokens because they block the
+     person's own task (docs/10). */
+  .dx-texteditor.dx-editor-outlined.dx-invalid, .dx-texteditor.dx-editor-filled.dx-invalid, .dx-texteditor.dx-invalid.dx-state-focused { border-color: var(--kai-color-status-critical-fg); }
+  .dx-texteditor.dx-invalid .dx-texteditor-input-container::after { background-color: var(--kai-color-status-critical-fg); color: var(--kai-color-text-on-action); }
+  .dx-texteditor.dx-invalid:has(+ .dx-invalid-message-always), .dx-field-item-content:has(.dx-invalid-message-always) { margin-bottom: 20px; }
+  .dx-invalid-message.dx-invalid-message-always > .dx-overlay-content, .dx-invalid-message.dx-invalid-message-auto > .dx-overlay-content { background: var(--kai-color-bg-surface); color: var(--kai-color-status-critical-fg); border: 0; padding: 4px 0 0; font: var(--kai-type-caption-font); box-shadow: none; }
+  .dx-invalid-message > .dx-overlay-content { background: var(--kai-color-status-critical-fg); color: var(--kai-color-text-on-action); }
+  .dx-validationsummary-item { color: var(--kai-color-status-critical-fg); }
+  .dx-texteditor.dx-validation-pending .dx-texteditor-input-container::after, .dx-texteditor.dx-valid .dx-texteditor-input-container::after { color: var(--kai-color-status-success-fg); }
+  .dx-dropdowneditor-icon, .dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon, .dx-texteditor-buttons-container .dx-icon, .dx-clear-button-area .dx-icon-clear { color: var(--kai-color-text-muted); }
+  .dx-dropdowneditor.dx-dropdowneditor-active .dx-dropdowneditor-icon, .dx-dropdowneditor-button.dx-state-active .dx-dropdowneditor-icon { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+  .dx-daterangebox .dx-daterangebox-separator, .dx-daterangebox .dx-daterangebox-separator .dx-icon { color: var(--kai-color-text-muted); }
+  .dx-daterangebox.dx-editor-outlined { border-color: var(--kai-color-border-strong); }
+
+  /* TagBox tags: bordered chips so they read as tokens in every mode, not only by fill. */
+  .dx-tag-content { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); border: 1px solid var(--kai-color-border-strong); border-radius: var(--kai-radius-xs); }
+  .dx-tag-remove-button::before, .dx-tag-remove-button::after { background-color: var(--kai-color-text-muted); }
+  .dx-tag-remove-button:hover::before, .dx-tag-remove-button:hover::after { background-color: var(--kai-color-text-default); }
+  .dx-tagbox-multi-tag .dx-tag-content { background-color: var(--kai-color-selection-bg); }
+
+  /* ---------- Check box, radio, switch ---------- */
+  /* Unchecked controls need a >= 3:1 boundary (WCAG 1.4.11); DevExtreme draws radios with $base-border-color (subtle). */
+  .dx-checkbox-icon, .dx-radiobutton-icon { border-color: var(--kai-color-border-strong); background-color: var(--kai-color-bg-surface); }
+  .dx-checkbox-checked .dx-checkbox-icon, .dx-checkbox-indeterminate .dx-checkbox-icon { background-color: var(--kai-color-action-primary); border-color: var(--kai-color-action-primary); color: var(--kai-color-text-on-action); }
+  .dx-checkbox-indeterminate .dx-checkbox-icon::before { background-color: var(--kai-color-text-on-action); }
+  .dx-checkbox.dx-invalid .dx-checkbox-icon { border-color: var(--kai-color-status-critical-fg); }
+  .dx-radiobutton-icon-checked { border-color: var(--kai-color-action-primary); }
+  .dx-radiobutton-icon-checked .dx-radiobutton-icon-dot { background-color: var(--kai-color-action-primary); border-color: var(--kai-color-bg-surface); }
+  .dx-invalid .dx-radiobutton-icon { border-color: var(--kai-color-status-critical-fg); }
+  .dx-switch-container { border-color: var(--kai-color-border-strong); background-color: var(--kai-color-bg-surface); }
+  .dx-switch-handle::before { background-color: var(--kai-color-text-muted); }
+  .dx-switch-on-value .dx-switch-handle::before { background-color: var(--kai-color-action-primary); }
+  .dx-switch-on-value .dx-switch-container { border-color: var(--kai-color-action-primary); }
+  .dx-switch-on, .dx-switch-off { color: var(--kai-color-text-default); }
+
+  /* ---------- Lists, trees, menus, drop-down content ---------- */
+  .dx-list-item, .dx-treeview-item, .dx-menu-item { color: var(--kai-color-text-default); }
+  .dx-list-item.dx-list-item-selected, .dx-list .dx-list-item.dx-state-focused.dx-list-item-selected, .dx-treeview-item.dx-treeview-item-selected,
+  .dx-treeview-node.dx-state-selected > .dx-treeview-item, .dx-menu-item.dx-menu-item-selected { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); }
+  .dx-list-item.dx-list-item-selected, .dx-menu-item.dx-menu-item-selected { box-shadow: inset 3px 0 0 var(--kai-color-selection-rule); }
+  .dx-list-item.dx-state-hover, .dx-treeview-item.dx-state-hover, .dx-menu-item.dx-state-hover, .dx-menu-item-expanded { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+  .dx-list-item.dx-state-active, .dx-treeview-item.dx-state-active { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+  .dx-list-item-selected.dx-state-hover { background-color: var(--kai-color-selection-bg); }
+  .dx-list-group-header, .dx-dropdownlist-popup-wrapper .dx-list-group-header { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); border-color: var(--kai-color-border-subtle); font: var(--kai-type-label-font); }
+  .dx-list-item-icon, .dx-treeview-item .dx-icon, .dx-menu-item .dx-icon, .dx-treeview-toggle-item-visibility, .dx-menu-item-popout { color: var(--kai-color-text-muted); }
+  .dx-list-item-chevron, .dx-list-item-chevron-container .dx-list-item-chevron { border-color: var(--kai-color-text-muted); }
+  .dx-list .dx-empty-message, .dx-treeview .dx-empty-message, .dx-datagrid-nodata, .dx-scheduler-appointment-empty { color: var(--kai-color-text-muted); }
+  .dx-list-select-all, .dx-list-select-all-label { color: var(--kai-color-text-default); border-color: var(--kai-color-border-subtle); }
+  .dx-list-item-content mark, .dx-treeview-item-content mark { background: var(--kai-color-selection-bg); color: var(--kai-color-text-default); text-decoration: underline; }
+  .dx-menu-separator, .dx-menu .dx-menu-separator { background-color: var(--kai-color-border-subtle); }
+  .dx-menu-base .dx-menu-item-has-submenu .dx-menu-item-popout { border-color: var(--kai-color-text-muted); }
+  .dx-actionsheet-popup-wrapper .dx-overlay-content, .dx-actionsheet-container .dx-button { border-color: var(--kai-color-border-strong); }
+
+  /* ---------- Tabs, accordion, toolbar, drawer, splitter, multiview ---------- */
+  .dx-tab { color: var(--kai-color-text-muted); }
+  .dx-tab .dx-icon { color: var(--kai-color-text-muted); }
+  .dx-tab.dx-tab-selected, .dx-tab.dx-tab-selected .dx-icon { color: var(--kai-color-text-default); }
+  /* Selected tab: a selection rule as well as the text colour (never colour alone). DevExtreme's ::after draws the tab outline. */
+  .dx-tabs-horizontal .dx-tab.dx-tab-selected, .dx-tabs:not(.dx-tabs-vertical) .dx-tab.dx-tab-selected { box-shadow: inset 0 -3px 0 var(--kai-color-selection-rule); }
+  .dx-tabs-vertical .dx-tab.dx-tab-selected { box-shadow: inset 3px 0 0 var(--kai-color-selection-rule); }
+  .dx-tab.dx-state-hover { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+  .dx-tabpanel .dx-multiview-item-content > .kai-tabtext { padding: var(--kai-space-200) var(--kai-space-300); margin: 0; }
+  .dx-tabpanel > .dx-tabpanel-container > .dx-multiview-wrapper, .dx-tabpanel .dx-multiview-wrapper { border-color: var(--kai-color-border-subtle); }
+  .dx-accordion-item { border-color: var(--kai-color-border-subtle); }
+  .dx-accordion-item-title { color: var(--kai-color-text-default); font: var(--kai-type-body-strong-font); }
+  .dx-accordion-item-title::before { color: var(--kai-color-text-muted); }
+  .dx-accordion-item-opened > .dx-accordion-item-title { box-shadow: inset 3px 0 0 var(--kai-color-selection-rule); }
+  .dx-toolbar { background-color: var(--kai-color-bg-surface); color: var(--kai-color-text-default); }
+  .dx-toolbar-label, .dx-toolbar-label .dx-toolbar-item-content > div { font: var(--kai-type-title-sm-font); color: var(--kai-color-text-default); }
+  .dx-drawer-shader { background-color: rgba(0, 0, 0, 0.32); }
+  .dx-drawer-panel-content { background-color: var(--kai-color-bg-surface); border-color: var(--kai-color-border-subtle); }
+  .dx-resize-handle .dx-resize-handle-icon, .dx-splitter-item + .dx-resize-handle .dx-resize-handle-icon { background-color: var(--kai-color-text-muted); }
+
+  /* ---------- Calendar ---------- */
+  .dx-calendar { background-color: var(--kai-color-bg-surface); border-color: var(--kai-color-border-subtle); }
+  .dx-calendar-navigator .dx-button, .dx-calendar-navigator-caption-button .dx-button-text { color: var(--kai-color-text-default); }
+  .dx-calendar-body thead th { color: var(--kai-color-text-muted); font: var(--kai-type-label-font); }
+  .dx-calendar-cell { color: var(--kai-color-text-default); }
+  .dx-calendar-cell.dx-calendar-other-view, .dx-calendar-cell.dx-calendar-other-month, .dx-calendar-week-number-cell { color: var(--kai-color-text-muted); }
+  .dx-calendar-cell.dx-calendar-today span { box-shadow: inset 0 0 0 1px var(--kai-color-border-strong); border-radius: var(--kai-radius-xs); }
+  .dx-calendar-cell.dx-calendar-selected-date span, .dx-calendar-cell.dx-calendar-selected-date.dx-calendar-today span, .dx-calendar-cell.dx-calendar-selected-date.dx-calendar-contoured-date span { background-color: var(--kai-color-action-primary); color: var(--kai-color-text-on-action); box-shadow: none; font-weight: 600; }
+  .dx-calendar-cell.dx-calendar-cell-in-range { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); }
+  .dx-calendar-cell.dx-calendar-empty-cell { color: var(--kai-color-text-disabled); background-image: none; }
+  .dx-calendar-cell.dx-state-hover span { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+  .dx-calendar-footer .dx-button { color: var(--kai-color-text-link); }
+
+  /* ---------- Date/time boxes (popup content) and ColorBox ---------- */
+  .dx-datebox-wrapper .dx-popup-bottom.dx-toolbar, .dx-popup-bottom.dx-toolbar { background-color: var(--kai-color-bg-surface); border-top: 1px solid var(--kai-color-border-subtle); }
+  .dx-timeview-clock { background-color: var(--kai-color-bg-sunken); border-radius: 50%; }
+  .dx-timeview-hourarrow, .dx-timeview-minutearrow { filter: none; }
+  .dx-timeview-field .dx-numberbox, .dx-timeview-format12 { border-color: var(--kai-color-border-strong); }
+  .dx-dateboxview-list .dx-list-item, .dx-datebox-list .dx-list-item { color: var(--kai-color-text-default); }
+  .dx-colorview-container .dx-colorview-label-hex, .dx-colorview-container label { color: var(--kai-color-text-default); }
+  .dx-colorview-hue-scale-cell, .dx-colorview-palette, .dx-colorview-alpha-channel-cell { border-color: var(--kai-color-border-strong); }
+  .dx-colorview-color-preview { border-color: var(--kai-color-border-strong); }
+  .dx-colorbox-color-result-preview { border-color: var(--kai-color-border-strong); }
+
+  /* ---------- Slider, range slider, progress, load indicator ---------- */
+  .dx-slider-bar { background-color: var(--kai-color-border-subtle); }
+  .dx-slider-range.dx-slider-range-visible { background-color: var(--kai-color-action-primary); border-color: var(--kai-color-action-primary); }
+  .dx-slider-handle { background-color: var(--kai-color-bg-surface); border: 2px solid var(--kai-color-action-primary); }
+  .dx-slider-label { color: var(--kai-color-text-muted); }
+  .dx-progressbar-container { background-color: var(--kai-color-bg-sunken); border: 1px solid var(--kai-color-border-strong); }
+  .dx-progressbar-range { background-color: var(--kai-color-action-primary); border-color: var(--kai-color-action-primary); }
+  .dx-progressbar-status, .dx-progressbar-wrapper .dx-progressbar-status { color: var(--kai-color-text-default); }
+  .dx-loadindicator-segment-inner { border-color: var(--kai-color-action-primary) var(--kai-color-action-primary) transparent; }
+  .dx-loadpanel-message { color: var(--kai-color-text-default); }
+
+  /* ---------- Overlays: Popup, Popover, Tooltip, Toast, LoadPanel ---------- */
+  /* Elevation (ADR 0014): two levels only. raised = dropdown lists, menus, popovers, tooltips; overlay = popups, dialogs, toasts.
+     The border always separates the layer; the shadow is depth only and is none in high contrast.
+     Popup first: dropdown lists and popovers are popups too, so the raised rule below must come later at equal specificity. */
+  .dx-popup-wrapper > .dx-overlay-content { border: 1px solid var(--kai-color-border-strong); box-shadow: var(--kai-shadow-overlay); border-radius: var(--kai-radius-dialog); }
+  .dx-selectbox-popup-wrapper .dx-overlay-content, .dx-dropdowneditor-overlay .dx-overlay-content, .dx-context-menu .dx-submenu, .dx-menu-base .dx-submenu, .dx-list-context-menucontent,
+  .dx-popover-wrapper .dx-overlay-content, .dx-tooltip-wrapper .dx-overlay-content, .dx-datagrid-column-chooser .dx-overlay-content, .dx-datagrid-filter-range-overlay .dx-overlay-content {
+    border: 1px solid var(--kai-color-border-strong); box-shadow: var(--kai-shadow-raised); border-radius: var(--kai-radius-card); }
+  .dx-popup-title { background-color: var(--kai-color-bg-surface); color: var(--kai-color-text-default); border-bottom-color: var(--kai-color-border-subtle); }
+  .dx-popup-title .dx-toolbar-label { font: var(--kai-type-title-font); }
+  .dx-popup-title .dx-closebutton .dx-icon { color: var(--kai-color-text-muted); }
+  .dx-popup-content { color: var(--kai-color-text-default); }
+  .dx-popover-wrapper .dx-popover-arrow::after { background-color: var(--kai-color-bg-surface); border-color: var(--kai-color-border-strong); }
+  .dx-tooltip-wrapper .dx-overlay-content { background-color: var(--kai-color-bg-surface); color: var(--kai-color-text-default); }
+  .dx-overlay-shader { background-color: rgba(1, 50, 75, 0.32); }
+  :root[data-kai-theme^="dark"] .dx-overlay-shader, :root[data-kai-theme$="-hc"] .dx-overlay-shader { background-color: rgba(0, 0, 0, 0.6); }
+  .dx-toast-content { box-shadow: var(--kai-shadow-overlay); border: 1px solid var(--kai-color-border-strong); border-left-width: 4px; border-radius: var(--kai-radius-card); color: var(--kai-color-text-default); }
+  .dx-toast-info { background-color: var(--kai-color-status-info-bg); border-color: var(--kai-color-status-info-border); border-left-color: var(--kai-color-status-info-fg); }
+  .dx-toast-success { background-color: var(--kai-color-status-success-bg); border-color: var(--kai-color-status-success-border); border-left-color: var(--kai-color-status-success-fg); }
+  .dx-toast-warning { background-color: var(--kai-color-status-warning-bg); border-color: var(--kai-color-status-warning-border); border-left-color: var(--kai-color-status-warning-fg); }
+  .dx-toast-error { background-color: var(--kai-color-status-critical-bg); border-color: var(--kai-color-status-critical-border); border-left-color: var(--kai-color-status-critical-fg); }
+  .dx-toast-message { color: var(--kai-color-text-default); }
+  .dx-toast-info .dx-toast-icon, .dx-toast-success .dx-toast-icon, .dx-toast-warning .dx-toast-icon, .dx-toast-error .dx-toast-icon { filter: none; }
+  .dx-toast-info .dx-toast-icon::before { color: var(--kai-color-status-info-fg); } .dx-toast-success .dx-toast-icon::before { color: var(--kai-color-status-success-fg); }
+  .dx-toast-warning .dx-toast-icon::before { color: var(--kai-color-status-warning-fg); } .dx-toast-error .dx-toast-icon::before { color: var(--kai-color-status-critical-fg); }
+  .dx-loadpanel-content { border: 1px solid var(--kai-color-border-strong); box-shadow: var(--kai-shadow-overlay); background-color: var(--kai-color-bg-surface); }
+
+  /* ---------- DataGrid, TreeList, PivotGrid, FilterBuilder, CardView ---------- */
+  .dx-datagrid-headers, .dx-treelist-headers { color: var(--kai-color-text-muted); font-weight: 600; }
+  .dx-datagrid-headers .dx-header-row > td, .dx-treelist-headers .dx-header-row > td { border-bottom-color: var(--kai-color-border-strong); }
+  .dx-datagrid .dx-row.dx-selection > td, .dx-datagrid .dx-row-focused > td, .dx-treelist .dx-row.dx-selection > td, .dx-treelist .dx-row-focused > td { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); }
+  /* Hover and focus rows: token surfaces, never DevExtreme's fixed greys (status text must keep 4.5:1). */
+  .dx-datagrid-rowsview .dx-row.dx-state-hover:not(.dx-selection):not(.dx-row-focused) > td, .dx-datagrid-rowsview .dx-row.dx-state-hover:not(.dx-selection) > td:not(.dx-focused),
+  .dx-treelist-rowsview .dx-row.dx-state-hover:not(.dx-selection):not(.dx-row-focused) > td { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+  .dx-datagrid-rowsview .dx-row.dx-selection.dx-state-hover > td, .dx-treelist-rowsview .dx-row.dx-selection.dx-state-hover > td { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); }
+  .dx-datagrid .dx-row.dx-selection > td:first-child, .dx-treelist .dx-row.dx-selection > td:first-child { box-shadow: inset 3px 0 0 var(--kai-color-selection-rule); }
+  /* Compact density only in data grids (Q21): standard Generic everywhere else. */
+  .dx-datagrid .dx-row > td, .dx-datagrid .dx-header-row > td { padding-block: 6px; font-size: 13px; }
+  .dx-datagrid .dx-row-alt > td, .dx-treelist .dx-row-alt > td { background-color: var(--kai-color-bg-canvas); }
+  .dx-datagrid-group-panel .dx-group-panel-message, .dx-datagrid-group-panel .dx-group-panel-item, .dx-datagrid-total-footer, .dx-datagrid-summary-item { color: var(--kai-color-text-default); }
+  .dx-datagrid-group-panel .dx-group-panel-message { color: var(--kai-color-text-muted); }
+  .dx-datagrid .dx-group-row > td, .dx-treelist .dx-group-row > td { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+  .dx-datagrid .dx-header-filter, .dx-datagrid .dx-sort, .dx-datagrid .dx-column-indicators .dx-icon, .dx-datagrid-filter-row .dx-menu .dx-menu-item .dx-icon, .dx-treelist .dx-header-filter { color: var(--kai-color-text-muted); }
+  .dx-datagrid .dx-header-filter:not(.dx-header-filter-empty), .dx-treelist .dx-header-filter:not(.dx-header-filter-empty) { color: var(--kai-color-text-link); }
+  .dx-datagrid .dx-datagrid-search-text, .dx-treelist .dx-treelist-search-text { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); text-decoration: underline; }
+  .dx-datagrid .dx-data-row .dx-cell-modified, .dx-datagrid .dx-data-row td.dx-cell-modified { box-shadow: inset 0 0 0 2px var(--kai-color-selection-rule); }
+  .dx-datagrid .dx-data-row .dx-datagrid-invalid, .dx-datagrid .dx-data-row td.dx-datagrid-invalid { box-shadow: inset 0 0 0 2px var(--kai-color-status-critical-fg); }
+  .dx-datagrid .dx-error-row td, .dx-datagrid .dx-error-row .dx-error-message { background-color: var(--kai-color-status-critical-bg); color: var(--kai-color-status-critical-fg); }
+  .dx-datagrid .dx-link, .dx-treelist .dx-link, .dx-datagrid .dx-command-edit .dx-link { color: var(--kai-color-text-link); }
+  .dx-datagrid-pager, .dx-pager, .dx-pagination { color: var(--kai-color-text-default); border-color: var(--kai-color-border-subtle); }
+  /* WCAG 2.5.8: every pager target at least 24 x 24 px (the page count in the compact pager is a link to the last page). */
+  :is(.dx-pagination, .dx-pager) :is(.dx-navigate-button, .dx-page, .dx-page-size) { min-width: 24px; min-height: 24px; box-sizing: border-box; }
+  :is(.dx-pagination, .dx-pager) .dx-pages-count { min-width: 24px; padding-inline: 5px; box-sizing: border-box; text-align: center; } /* a table cell in the compact pager: padding, as min-width does not apply */
+  .dx-pagination .dx-page, .dx-pagination .dx-page-size, .dx-pager .dx-page, .dx-pager .dx-page-size { color: var(--kai-color-text-default); }
+  .dx-pagination .dx-pages .dx-page.dx-selection, .dx-pagination .dx-page-sizes .dx-page-size.dx-selection, .dx-pager .dx-pages .dx-selection, .dx-pager .dx-page-sizes .dx-selection { background-color: var(--kai-color-action-primary); color: var(--kai-color-text-on-action); }
+  .dx-pagination .dx-info, .dx-pager .dx-info { color: var(--kai-color-text-muted); opacity: 1; }
+  .dx-pagination .dx-navigate-button, .dx-pager .dx-navigate-button { color: var(--kai-color-text-default); }
+  .dx-datagrid .dx-data-row .kai-num, .dx-treelist .dx-data-row .kai-num, .dx-pivotgrid .dx-pivotgrid-area-data td { font-family: var(--kai-font-family-mono); font-variant-numeric: tabular-nums; }
+  .dx-pivotgrid, .dx-pivotgrid .dx-area-description-cell, .dx-pivotgrid .dx-pivotgrid-area td { color: var(--kai-color-text-default); border-color: var(--kai-color-border-subtle); }
+  .dx-pivotgrid .dx-pivotgrid-area-data .dx-total, .dx-pivotgrid .dx-pivotgrid-vertical-headers .dx-total, .dx-pivotgrid .dx-pivotgrid-horizontal-headers .dx-total { background-color: var(--kai-color-bg-canvas); font-weight: 600; }
+  .dx-pivotgrid .dx-grandtotal, .dx-pivotgrid .dx-pivotgrid-area-data .dx-grandtotal { background-color: var(--kai-color-bg-sunken); font-weight: 600; }
+  .dx-pivotgrid .dx-area-field, .dx-pivotgridfieldchooser .dx-area-field { color: var(--kai-color-text-default); border-color: var(--kai-color-border-strong); background-color: var(--kai-color-bg-surface); }
+  .dx-pivotgrid .dx-empty-area-text, .dx-pivotgrid-fields-area-head .dx-empty-area-text, .dx-pivotgridfieldchooser .dx-area-caption { color: var(--kai-color-text-muted); }
+  .dx-filterbuilder .dx-filterbuilder-item-field, .dx-filterbuilder .dx-filterbuilder-group-operation { color: var(--kai-color-text-link); }
+  .dx-filterbuilder .dx-filterbuilder-item-operation { color: var(--kai-color-text-default); font-weight: 600; }
+  /* $filterbuilder-item-value-color is also DevExtreme's value-chip background: keep the chip on a sunken surface. */
+  .dx-filterbuilder .dx-filterbuilder-item-value-text { color: var(--kai-color-text-default); background-color: var(--kai-color-bg-sunken); border-bottom: 1px dashed var(--kai-color-border-strong); }
+  .dx-filterbuilder .dx-filterbuilder-text.dx-state-focused, .dx-filterbuilder .dx-filterbuilder-text:focus { outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); background: transparent; }
+  .dx-filterbuilder .dx-filterbuilder-action-icon, .dx-filterbuilder .dx-icon-plus, .dx-filterbuilder .dx-icon-remove { color: var(--kai-color-text-muted); }
+  .dx-cardview-card { border-color: var(--kai-color-border-subtle); border-radius: var(--kai-radius-card); }
+
+  /* ---------- Scheduler ---------- */
+  .dx-scheduler-header, .dx-scheduler-header-panel, .dx-scheduler-date-table-cell, .dx-scheduler-time-panel-cell, .dx-scheduler-all-day-table-cell { border-color: var(--kai-color-border-subtle); color: var(--kai-color-text-default); }
+  .dx-scheduler-header-panel-cell, .dx-scheduler-time-panel-cell, .dx-scheduler-group-header { color: var(--kai-color-text-muted); }
+  .dx-scheduler-header-panel-current-time-cell, .dx-scheduler-date-table-current-date { color: var(--kai-color-text-link); font-weight: 600; }
+  .dx-scheduler-appointment { background-color: var(--kai-color-action-primary); color: var(--kai-color-text-on-action); border-left: 3px solid var(--kai-color-action-primary-pressed); border-radius: var(--kai-radius-xs); }
+  .dx-scheduler-appointment .dx-scheduler-appointment-title, .dx-scheduler-appointment .dx-scheduler-appointment-content-date { color: var(--kai-color-text-on-action); }
+  .dx-scheduler-appointment.dx-state-focused { outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: 2px; }
+  .dx-scheduler-date-time-indicator, .dx-scheduler-date-time-indicator::before { background-color: var(--kai-color-action-primary); }
+  /* DevExtreme fades other-month dates with opacity (2.1:1); KAI keeps them muted at 4.5:1. */
+  .dx-scheduler-date-table-other-month, .dx-scheduler-date-table-other-month .dx-scheduler-date-table-cell-text { color: var(--kai-color-text-muted); opacity: 1; }
+  .dx-scheduler-date-table-cell.dx-state-hover { background-color: var(--kai-color-bg-sunken); }
+  .dx-scheduler-date-table-droppable-cell, .dx-scheduler-date-table-cell.dx-scheduler-focused-cell { background-color: var(--kai-color-selection-bg); }
+  .dx-scheduler-navigator .dx-button, .dx-scheduler-view-switcher .dx-button { border-color: var(--kai-color-border-strong); }
+
+  /* ---------- Gallery, TileView, FileUploader, FileManager, HtmlEditor, Chat, Stepper, Diagram, Gantt ---------- */
+  .dx-gallery-indicator-item { border-color: var(--kai-color-border-strong); background-color: var(--kai-color-bg-surface); }
+  .dx-gallery-indicator-item-selected { background-color: var(--kai-color-action-primary); border-color: var(--kai-color-action-primary); }
+  .dx-gallery-nav-button-prev, .dx-gallery-nav-button-next { color: var(--kai-color-text-default); }
+  .dx-tile { border: 1px solid var(--kai-color-border-subtle); border-radius: var(--kai-radius-card); }
+  .dx-fileuploader-input-label, .dx-fileuploader-file-name { color: var(--kai-color-text-default); }
+  .dx-fileuploader-file-status-message, .dx-fileuploader-file-size { color: var(--kai-color-text-muted); }
+  .dx-fileuploader-input-container, .dx-fileuploader-dragover .dx-fileuploader-input-container { border-color: var(--kai-color-border-strong); }
+  .dx-fileuploader.dx-fileuploader-dragover .dx-fileuploader-input-wrapper, .dx-fileuploader-dragover .dx-fileuploader-input-container { border-style: dashed; }
+  .dx-fileuploader-file-container .dx-fileuploader-cancel-button .dx-icon { color: var(--kai-color-text-muted); }
+  .dx-filemanager, .dx-filemanager .dx-filemanager-container, .dx-filemanager .dx-filemanager-dirs-panel, .dx-filemanager .dx-filemanager-toolbar { border-color: var(--kai-color-border-subtle); color: var(--kai-color-text-default); background-color: var(--kai-color-bg-surface); }
+  .dx-filemanager .dx-filemanager-breadcrumbs .dx-menu-item-text, .dx-filemanager .dx-filemanager-file-item .dx-filemanager-details-item-name { color: var(--kai-color-text-default); }
+  .dx-filemanager .dx-filemanager-dirs-tree-item-selected, .dx-filemanager .dx-filemanager-dirs-tree .dx-treeview-node.dx-filemanager-focused-item > .dx-treeview-item { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); }
+  .dx-htmleditor { border-color: var(--kai-color-border-strong); color: var(--kai-color-text-default); background-color: var(--kai-color-bg-surface); }
+  .dx-htmleditor .dx-htmleditor-toolbar-wrapper, .dx-htmleditor-toolbar { border-color: var(--kai-color-border-subtle); }
+  .dx-htmleditor .dx-htmleditor-content, .dx-htmleditor .ql-editor { color: var(--kai-color-text-default); }
+  .dx-htmleditor .ql-editor.ql-blank::before { color: var(--kai-color-text-muted); }
+  .dx-htmleditor-toolbar .dx-format-active:not(.dx-color-format):not(.dx-background-format) { background-color: var(--kai-color-selection-bg); box-shadow: inset 0 -2px 0 var(--kai-color-selection-rule); }
+  .dx-htmleditor .ql-editor a { color: var(--kai-color-text-link); }
+  .dx-chat { border-color: var(--kai-color-border-subtle); background-color: var(--kai-color-bg-surface); }
+  .dx-chat-messagegroup-alignment-end .dx-chat-messagebubble { background-color: var(--kai-color-selection-bg); color: var(--kai-color-text-default); border: 1px solid var(--kai-color-border-subtle); }
+  .dx-chat-messagegroup-alignment-start .dx-chat-messagebubble { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); border: 1px solid var(--kai-color-border-subtle); }
+  .dx-chat-messagegroup-author-name, .dx-chat-messagegroup-time, .dx-chat-messagelist-day-header { color: var(--kai-color-text-muted); }
+  .dx-avatar, .dx-chat-avatar { background-color: var(--kai-color-action-primary); color: var(--kai-color-text-on-action); }
+  .dx-chat-messagebox { border-color: var(--kai-color-border-subtle); }
+  .dx-step-indicator { border-color: var(--kai-color-border-strong); }
+  /* DevExtreme writes #fff on completed and selected steps; KAI uses text.on-action so dark mode keeps 4.5:1. */
+  .dx-step.dx-step-selected .dx-step-indicator, .dx-step.dx-step-completed .dx-step-indicator { color: var(--kai-color-text-on-action); }
+  .dx-step.dx-step-invalid .dx-step-indicator, .dx-step.dx-step-selected.dx-step-invalid .dx-step-indicator { background-color: var(--kai-color-status-critical-bg); border-color: var(--kai-color-status-critical-fg); color: var(--kai-color-status-critical-fg); }
+  .dx-step.dx-step-completed.dx-step-invalid .dx-step-indicator { background-color: var(--kai-color-status-critical-fg); color: var(--kai-color-text-on-action); }
+  .dx-step-caption, .dx-step-label { color: var(--kai-color-text-default); }
+  .dx-step-hint, .dx-step-optional-mark { color: var(--kai-color-text-muted); }
+  .dx-step.dx-step-invalid .dx-step-indicator { background-color: var(--kai-color-status-critical-bg); border-color: var(--kai-color-status-critical-fg); color: var(--kai-color-status-critical-fg); }
+  .dx-diagram, .dx-diagram .dxdi-control, .dx-diagram .dx-diagram-toolbar-wrapper, .dx-diagram .dx-diagram-properties-panel { color: var(--kai-color-text-default); border-color: var(--kai-color-border-subtle); }
+  /* Diagram canvas (devexpress-diagram ships fixed light colours in dx-diagram.css; without these the canvas stays white in dark). */
+  .dxdi-control .dxdi-canvas { background-color: var(--kai-color-bg-sunken); }
+  .dxdi-canvas .page { fill: var(--kai-color-bg-surface); }
+  .dxdi-canvas .grid-outer-line { stroke: var(--kai-color-data-grid); } .dxdi-canvas .grid-inner-line { stroke: var(--kai-color-data-grid); stroke-opacity: 0.5; }
+  .dxdi-canvas .pages-grid-line { stroke: var(--kai-color-border-subtle); }
+  .dxdi-canvas .shape rect, .dxdi-canvas .shape path, .dxdi-canvas .shape line, .dxdi-canvas .shape ellipse { fill: var(--kai-color-bg-surface); stroke: var(--kai-color-text-default); }
+  .dxdi-canvas .shape text, .dxdi-canvas .connector text, .dxdi-canvas .toolbox-item text { fill: var(--kai-color-text-default); font-family: var(--kai-font-family-sans); }
+  .dxdi-canvas .connector path, .dxdi-canvas .connector line { stroke: var(--kai-color-text-default); }
+  .dxdi-canvas .connector path.filled-line-ending { fill: var(--kai-color-text-default); } .dxdi-canvas .connector path.outlined-line-ending { fill: var(--kai-color-bg-surface); }
+  .dxdi-canvas .connector .text-filter-flood { flood-color: var(--kai-color-bg-surface); }
+  .dxdi-canvas .shape rect.selector, .dxdi-canvas .connector path.selector, .dxdi-canvas .connector line.selector, .dxdi-canvas .shape.container > rect:first-child { fill: transparent; stroke: transparent; }
+  .dxdi-canvas .selection-mark, .dxdi-canvas .connector-point-mark, .dxdi-canvas .connector-side-mark { stroke: var(--kai-color-focus-ring); }
+  .dxdi-canvas .item-selection-rect, .dxdi-canvas .items-selection-rect, .dxdi-canvas .selection-rect, .dxdi-canvas .connector-selection { stroke: var(--kai-color-focus-ring); }
+  .dxdi-canvas .selection-mark, .dxdi-canvas .geometry-mark, .dxdi-canvas .connection-point { fill: var(--kai-color-bg-surface); }
+  .dx-gantt, .dx-gantt .dx-gantt-view, .dx-gantt .dx-gantt-treelist-wrapper { border-color: var(--kai-color-border-subtle); color: var(--kai-color-text-default); }
+  .dx-gantt .dx-gantt-taskWrapper .dx-gantt-task { background-color: var(--kai-color-data-series-1); }
+  .dx-gantt .dx-gantt-taskWrapper .dx-gantt-task .dx-gantt-taskTitle { color: var(--kai-color-text-on-action); }
+  .dx-gantt .dx-gantt-taskWrapper .dx-gantt-task .dx-gantt-tPrg { background-color: var(--kai-color-action-primary-pressed); }
+  .dx-gantt .dx-gantt-arrow { border-color: var(--kai-color-text-muted); }
+  .dx-gantt .dx-gantt-si, .dx-gantt .dx-gantt-hb, .dx-gantt .dx-gantt-vb { border-color: var(--kai-color-border-subtle); }
+
+  /* ---------- Scroll bars ---------- */
+  .dx-scrollable-scroll-content { background-color: var(--kai-color-border-strong); }
+  .dx-scrollbar-hoverable.dx-scrollable-scrollbar-active .dx-scrollable-scroll-content { background-color: var(--kai-color-text-muted); }
+
+  /* ---------- Viz widget containers (SVG colours come from the registered viz theme, src/kai/dx-viz-theme.js) ---------- */
+  .dxc, .dxg, .dxbg, .dxrs, .dxm, .dxsl, .dxb, .dxf, .dxs, .dxtm { font-family: var(--kai-font-family-sans); }
+  .dxc-tooltip svg, .dxc-tooltip .dxc-tooltip-text, .dxc-tooltip div { font-family: var(--kai-font-family-sans); }
+  .dx-export-menu-list-item, .dxc-export-menu-item-text { font-family: var(--kai-font-family-sans); }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .dx-overlay-wrapper, .dx-overlay-content, .dx-loadpanel-content, .dx-toast-content, .dx-tab, .dx-accordion-item-body, .dx-drawer-content, .dx-drawer-panel-content { transition: none; animation: none; }
+    .dx-loadindicator-icon, .dx-loadindicator-segment { animation-duration: 2.4s; }
+  }
+
+  /* ---------- High contrast: tokens already switch; add non-colour cues ---------- */
+  :root[data-kai-theme$="-hc"] .dx-state-focused.dx-button, :root[data-kai-theme$="-hc"] .dx-texteditor.dx-state-focused,
+  :root[data-kai-theme$="-hc"] .dx-list .dx-list-item.dx-state-focused, :root[data-kai-theme$="-hc"] .dx-treeview-item.dx-state-focused,
+  :root[data-kai-theme$="-hc"] .dx-checkbox.dx-state-focused .dx-checkbox-icon, :root[data-kai-theme$="-hc"] .dx-tab.dx-state-focused { outline-width: var(--kai-border-width-focus-hc); }
+  :root[data-kai-theme$="-hc"] .dx-texteditor.dx-editor-outlined, :root[data-kai-theme$="-hc"] .dx-button-mode-outlined, :root[data-kai-theme$="-hc"] .dx-button-mode-contained.dx-button-normal,
+  :root[data-kai-theme$="-hc"] .dx-checkbox-icon, :root[data-kai-theme$="-hc"] .dx-switch-container { border-width: 2px; }
+  :root[data-kai-theme$="-hc"] .dx-list-item.dx-list-item-selected, :root[data-kai-theme$="-hc"] .dx-treeview-node.dx-state-selected > .dx-treeview-item { box-shadow: inset 4px 0 0 var(--kai-color-selection-rule); font-weight: 600; }
+  :root[data-kai-theme$="-hc"] .dx-tab.dx-tab-selected { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  :root[data-kai-theme$="-hc"] .dx-popup-wrapper > .dx-overlay-content, :root[data-kai-theme$="-hc"] .dx-dropdowneditor-overlay .dx-overlay-content, :root[data-kai-theme$="-hc"] .dx-tooltip-wrapper .dx-overlay-content { border-width: 2px; }
+  :root[data-kai-theme$="-hc"] .dx-slider-bar, :root[data-kai-theme$="-hc"] .dx-progressbar-container { outline: 1px solid var(--kai-color-border-strong); }
+  @media (forced-colors: active) {
+    .dx-state-focused.dx-button, .dx-texteditor.dx-state-focused, .dx-list .dx-list-item.dx-state-focused { outline-color: Highlight; }
+    .dx-list-item.dx-list-item-selected, .dx-treeview-node.dx-state-selected > .dx-treeview-item, .dx-datagrid .dx-row.dx-selection > td { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .dx-checkbox-checked .dx-checkbox-icon, .dx-switch-on-value .dx-switch-handle::before, .dx-slider-range.dx-slider-range-visible { forced-color-adjust: none; background-color: Highlight; }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "GENERATED from design-tokens/src by integrations/web/build-themes.mjs (ADR 0005 values, ADR 0006 approved). Do not edit.",
+  "_comment": "GENERATED from design-tokens/src by integrations/web/build-themes.mjs with themebuilder/kai-variables.mjs (v1.6 complete variable map, ADR 0020; earlier 13-variable map ADR 0006). Do not edit.",
   "baseTheme": "generic.light",
   "items": [
     {
@@ -35,6 +35,10 @@
       "value": "#D3D8DC"
     },
     {
+      "key": "$base-border-radius",
+      "value": "6px"
+    },
+    {
       "key": "$base-success",
       "value": "#267543"
     },
@@ -47,12 +51,1072 @@
       "value": "#B02A2D"
     },
     {
-      "key": "$base-border-radius",
-      "value": "6px"
+      "key": "$base-hover-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$base-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$base-focus-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$base-focus-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$base-invalid-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$base-invalid-faded-border-color",
+      "value": "#F2A7A1"
+    },
+    {
+      "key": "$accordion-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$accordion-title-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$accordion-item-title-opened-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$accordion-item-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$accordion-item-focused-border-color",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$accordion-title-active-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$accordion-item-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$badge-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$badge-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$button-normal-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$button-normal-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$button-normal-outlined-bg",
+      "value": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "key": "$button-normal-text-bg",
+      "value": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "key": "$button-normal-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$button-normal-contained-bg-selected",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$button-normal-outlined-bg-selected",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$button-normal-text-bg-selected",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$button-default-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$button-default-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$button-default-border-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$button-default-contained-bg-selected",
+      "value": "#001D2F"
+    },
+    {
+      "key": "$button-default-outlined-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$button-default-outlined-bg-selected",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$button-default-text-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$button-default-text-bg-selected",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$button-danger-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$button-danger-bg",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$button-danger-border-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$button-danger-contained-bg-selected",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$button-danger-outlined-bg-selected",
+      "value": "#FEF2F1"
+    },
+    {
+      "key": "$button-danger-text-bg-selected",
+      "value": "#FEF2F1"
+    },
+    {
+      "key": "$button-success-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$button-success-bg",
+      "value": "#267543"
+    },
+    {
+      "key": "$button-success-border-color",
+      "value": "#267543"
+    },
+    {
+      "key": "$button-success-contained-bg-selected",
+      "value": "#267543"
+    },
+    {
+      "key": "$button-success-outlined-bg-selected",
+      "value": "#EEF8F0"
+    },
+    {
+      "key": "$button-success-text-bg-selected",
+      "value": "#EEF8F0"
+    },
+    {
+      "key": "$calendar-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$calendar-header-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$calendar-cell-other-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$calendar-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$calendar-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$calendar-cell-selected-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$calendar-cell-active-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$cardview-generic-common-bg-color",
+      "value": "#F4F7FA"
+    },
+    {
+      "key": "$cardview-generic-common-link-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$cardview-generic-common-text-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$cardview-generic-card-bg-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$cardview-generic-card-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$cardview-generic-card-divider-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$cardview-generic-card-text-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$cardview-generic-card--selected-bg-color",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$cardview-generic-card--selected-border-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$cardview-generic-card--selected-text-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$cardview-generic-header-panel__item-bg-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$cardview-generic-header-panel__item-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$cardview-generic-header-panel__item-text-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$cardview-generic-header-panel__item__icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$cardview-generic-header-panel__item--hovered-bg-color",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$cardview-generic-header-panel__item--hovered-text-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$chat-background-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$chat-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$chat-avatar-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$chat-avatar-background-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$chat-bubble-color-primary",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$chat-bubble-background-color-primary",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$chat-bubble-color-secondary",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$chat-bubble-background-color-secondary",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$chat-information-author-name-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$chat-information-timestamp-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$chat-messagelist-day-header-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$chat-alertlist-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$chat-messagelist-empty-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$chat-messagelist-empty-icon-background-color",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$chat-messagelist-empty-message-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$chat-messagelist-empty-prompt-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$chat-typingindicator-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$chat-typingindicator-circle-bg-color-center",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$chat-typingindicator-circle-bg-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$chat-typingindicator-bubble-bg-color",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$checkbox-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$checkbox-border-color-focused",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$checkbox-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$checkbox-hover-border-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$checkbox-active-icon-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$radiogroup-checked-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$radiobutton-active-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$switch-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$switch-on-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$switch-container-active-bg",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$switch-off-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$colorbox-overlay-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$selectbox-list-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$dropdowneditor-button-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$dropdowneditor-button-active-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$dropdowneditor-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$dropdowneditor-icon-active-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$tagbox-tag-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$tagbox-tag-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$tagbox-tag-button-remove-bg",
+      "value": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "key": "$numberbox-spin-active-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$numberbox-spin-hover-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$numberbox-spin-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$textbox-search-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$texteditor-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$texteditor-placeholder-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$texteditor-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$texteditor-filled-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$texteditor-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$texteditor-focused-border-color",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$texteditor-hover-border-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$drawer-shader-background-color",
+      "value": "rgba(1, 50, 75, 0.32)"
+    },
+    {
+      "key": "$overlay-content-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$overlay-shader-bg",
+      "value": "rgba(1, 50, 75, 0.32)"
+    },
+    {
+      "key": "$overlay-content-border-radius",
+      "value": "8px"
+    },
+    {
+      "key": "$popup-title-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$loadpanel-content-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$loadindicator-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$tooltip-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$tooltip-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$tooltip-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$toast-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$toast-info-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$toast-warning-bg",
+      "value": "#FFF5E8"
+    },
+    {
+      "key": "$toast-error-bg",
+      "value": "#FEF2F1"
+    },
+    {
+      "key": "$toast-success-bg",
+      "value": "#EEF8F0"
+    },
+    {
+      "key": "$fieldset-field-label-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$form-field-item-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$form-group-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$fileuploader-filename-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$fileuploader-falename-status-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$fileuploader-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$filterbuilder-text-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$filterbuilder-text-focus-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$filterbuilder-plus-icon-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$filterbuilder-remove-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$filterbuilder-group-operation-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$filterbuilder-item-field-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$filterbuilder-item-operator-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$filterbuilder-item-value-color",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$filterbuilder-menu-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$gallery-indicator-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$gallery-indicator-item-selected-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$gallery-indicator-focused-bg",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$gallery-navbutton-hover-color",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$gallery-nav-arrow-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$gallery-navbutton-active-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$datagrid-base-color",
+      "value": "#151A1E"
     },
     {
       "key": "$datagrid-base-background-color",
       "value": "#FFFFFF"
+    },
+    {
+      "key": "$datagrid-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$datagrid-columnchooser-item-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$datagrid-drag-header-border-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$datagrid-selection-bg",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$datagrid-row-selected-border-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$datagrid-row-selected-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$datagrid-row-focused-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$datagrid-row-focused-bg",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$datagrid-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$datagrid-menu-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$datagrid-cell-modified-border-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$datagrid-row-invalid-faded-border-color",
+      "value": "#F2A7A1"
+    },
+    {
+      "key": "$datagrid-nodata-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$datagrid-group-row-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$datagrid-group-row-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$datagrid-search-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$datagrid-spin-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$datagrid-search-bg",
+      "value": "#C3E3F9"
+    },
+    {
+      "key": "$datagrid-row-error-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$datagrid-row-error-bg",
+      "value": "#FEF2F1"
+    },
+    {
+      "key": "$datagrid-link-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$datagrid-focused-border-color",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$datagrid-editor-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$datagrid-columnchooser-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$datagrid-row-alternation-bg",
+      "value": "#F4F7FA"
+    },
+    {
+      "key": "$datagrid-summary-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$list-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$list-group-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$list-group-header-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$list-normal-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$list-item-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$list-item-selected-bg",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$list-item-focused-selected-bg",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$list-focused-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$list-item-active-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$treeview-focused-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$treeview-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$treeview-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$treeview-item-selected-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$treeview-spin-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$menu-popup-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$menu-item-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$menu-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$menu-item-hovered-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$menu-item-expanded-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$menu-item-selected-bg",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$menu-popup-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$tabs-tab-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$tabs-tab-selected-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$tabs-tab-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$tabs-tab-selected-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$tabs-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$tabs-focused-border-color",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$tabs-tab-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$toolbar-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$tileview-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$pagination-page-selected-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$pagination-page-selected-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$pivotgrid-area-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$pivotgrid-totalcolor",
+      "value": "#F4F7FA"
+    },
+    {
+      "key": "$pivotgrid-grandtotalcolor",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$pivotgrid-field-area-text-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$pivotgrid-spin-icon-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$progressbar-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$progressbar-range-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$slider-bar-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$slider-range-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$scrollable-scroll-bg",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$scrollable-scrollbar-active-bg",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$splitter-resize-handle-color",
+      "value": "#5D646A"
+    },
+    {
+      "key": "$splitter-resize-handle-color-hover",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$splitter-resize-handle-color-focused",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$splitter-resize-handle-bg",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$splitter-resize-handle-bg-hover",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$splitter-resize-handle-bg-focused",
+      "value": "#0171A3"
+    },
+    {
+      "key": "$scheduler-base-border-color",
+      "value": "#D3D8DC"
+    },
+    {
+      "key": "$scheduler-accent-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$scheduler-appointment-text-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$scheduler-appointment-base-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$scheduler-appointment-start-color",
+      "value": "#01324B"
+    },
+    {
+      "key": "$scheduler-first-month-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$scheduler-workspace-focused-cell-color",
+      "value": "#E0F1FE"
+    },
+    {
+      "key": "$scheduler-current-time-cell-color",
+      "value": "#005982"
+    },
+    {
+      "key": "$scheduler-time-indicator-color",
+      "value": "#004869"
+    },
+    {
+      "key": "$stepper-step-accent-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$stepper-step-accent-hover-bg",
+      "value": "#01324B"
+    },
+    {
+      "key": "$stepper-step-danger-bg",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-danger-hover-bg",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-base-bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$stepper-step-base-hover-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$stepper-step-base-text-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$stepper-step-base-label-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$stepper-step-disabled-bg",
+      "value": "#ECF1F5"
+    },
+    {
+      "key": "$stepper-step-disabled-text-color",
+      "value": "#999FA4"
+    },
+    {
+      "key": "$stepper-connector-bg",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$stepper-connector-value-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$stepper-step-base-border-color",
+      "value": "#7A8187"
+    },
+    {
+      "key": "$stepper-step-base-hover-border-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$stepper-step-selected-bg",
+      "value": "#004869"
+    },
+    {
+      "key": "$stepper-step-selected-hover-bg",
+      "value": "#01324B"
+    },
+    {
+      "key": "$stepper-step-selected-text-color",
+      "value": "#FFFFFF"
+    },
+    {
+      "key": "$stepper-step-selected-label-color",
+      "value": "#151A1E"
+    },
+    {
+      "key": "$stepper-step-invalid-bg",
+      "value": "#FEF2F1"
+    },
+    {
+      "key": "$stepper-step-invalid-hover-bg",
+      "value": "#FEF2F1"
+    },
+    {
+      "key": "$stepper-step-invalid-border-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-invalid-hover-border-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-invalid-text-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-invalid-hover-text-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-invalid-label-color",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-invalid-selected-bg",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-invalid-selected-hover-bg",
+      "value": "#B02A2D"
+    },
+    {
+      "key": "$stepper-step-shadow-color",
+      "value": "rgba(0, 0, 0, 0)"
     }
   ],
   "outputColorScheme": "kai-light",
