@@ -1,0 +1,102 @@
+/* KAI -> ABP LeptonX Lite 5.7.1 shell mapping.
+   Status: APPROVED adapter (ADR 0006, ADR 0020) on APPROVED token values (ADR 0005); unlayered since ADR 0020 (see below). Requires dist/web/kai.tokens.css.
+   --lpx-* names were read from Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite 5.7.1 (nuget.org package, 2026-11-10);
+   --bs-* are Bootstrap 5.3 custom properties used by LeptonX Lite pages and ABP modules. Re-check on any upgrade.
+   Standalone KAI only: inside Nexavia the host shell and tokens win (ADR 0002) and this file is not loaded.
+   Not in a cascade layer: ABP's bundling emits LeptonX Lite's own CSS unlayered, and unlayered rules beat every layer, so a
+   layered mapping never applied on a real ABP page (found by the ABP 10.7 check, 2026-11-16). Add this file to the LeptonX Lite
+   global style bundle after the theme files (AbpBundlingOptions, LeptonXLiteThemeBundles.Styles.Global, bundle.AddFiles(...)),
+   so its :root rules come later than LeptonX Lite's and win on order. It only sets --lpx-* and --bs-* variables and a few
+   Bootstrap components; DevExtreme and KAI rules stay in layers dx and kai. */
+:root {
+  --lpx-brand: var(--kai-color-action-primary);
+  --lpx-primary: var(--kai-color-action-primary);
+  --lpx-secondary: var(--kai-color-text-muted);
+  --lpx-success: var(--kai-color-status-success-fg);
+  --lpx-warning: var(--kai-color-status-warning-fg);
+  --lpx-danger: var(--kai-color-status-critical-fg);
+  --lpx-info: var(--kai-color-status-info-fg);
+  --lpx-light: var(--kai-color-bg-sunken);
+  /* Product slot shows the KAI lockup only, never "by KUEM" (Q15). Copy masters/kai-lockup-*.svg into wwwroot/images/kai. */
+  --lpx-logo: url("/images/kai/kai-lockup-positive.svg");
+  --lpx-logo-icon: url("/images/kai/kai-symbol-small-positive.svg");
+  --lpx-content-bg: var(--kai-color-bg-canvas);
+  --lpx-card-bg: var(--kai-color-bg-surface);
+  --lpx-card-title-text-color: var(--kai-color-text-default);
+  --lpx-content-text: var(--kai-color-text-default);
+  --lpx-border-color: var(--kai-color-border-subtle);
+  --lpx-navbar-text-color: var(--kai-color-text-muted);
+  --lpx-navbar-active-text-color: var(--kai-color-text-default);
+
+  --bs-body-font-family: var(--kai-font-family-sans);
+  --bs-body-font-size: 14px;
+  --bs-body-bg: var(--kai-color-bg-canvas);
+  --bs-body-color: var(--kai-color-text-default);
+  --bs-secondary-color: var(--kai-color-text-muted);
+  --bs-tertiary-color: var(--kai-color-text-muted);
+  --bs-secondary-bg: var(--kai-color-bg-sunken);
+  --bs-tertiary-bg: var(--kai-color-bg-sunken);
+  --bs-border-color: var(--kai-color-border-subtle);
+  --bs-primary: var(--kai-color-action-primary);
+  --bs-link-color: var(--kai-color-text-link);
+  --bs-link-hover-color: var(--kai-color-action-primary-hover);
+  --bs-success: var(--kai-color-status-success-fg);
+  --bs-warning: var(--kai-color-status-warning-fg);
+  --bs-danger: var(--kai-color-status-critical-fg);
+  --bs-info: var(--kai-color-status-info-fg);
+  --bs-focus-ring-color: color-mix(in srgb, var(--kai-color-focus-ring) 45%, transparent);
+  --bs-border-radius: var(--kai-radius-control);
+  --bs-border-radius-lg: var(--kai-radius-card);
+}
+:root[data-kai-theme="dark"], :root[data-kai-theme="dark-hc"] { --lpx-logo: url("/images/kai/kai-lockup-on-dark.svg"); --lpx-logo-icon: url("/images/kai/kai-symbol-small-on-dark.svg"); }
+@media (prefers-color-scheme: dark) { :root:not([data-kai-theme]) { --lpx-logo: url("/images/kai/kai-lockup-on-dark.svg"); --lpx-logo-icon: url("/images/kai/kai-symbol-small-on-dark.svg"); } }
+.btn-primary { --bs-btn-bg: var(--kai-color-action-primary); --bs-btn-border-color: var(--kai-color-action-primary); --bs-btn-color: var(--kai-color-text-on-action);
+  --bs-btn-hover-bg: var(--kai-color-action-primary-hover); --bs-btn-hover-border-color: var(--kai-color-action-primary-hover); --bs-btn-hover-color: var(--kai-color-text-on-action);
+  --bs-btn-active-bg: var(--kai-color-action-primary-pressed); border-radius: var(--kai-radius-control); }
+.card { --bs-card-bg: var(--kai-color-bg-surface); --bs-card-border-color: var(--kai-color-border-subtle); --bs-card-border-radius: var(--kai-radius-card); }
+.form-control, .form-select { border-color: var(--kai-color-border-strong); border-radius: var(--kai-radius-control); }
+
+/* LeptonX Lite 5.7.1 colours its shell with fixed Sass values (#161616 side, #f5f5f7 content, #9198a5 menu text), not with
+   --lpx-* variables, so the shell follows KAI only through these rules. They use LeptonX Lite's own selectors and win on
+   load order. Shell look per ADR 0012: surface side menu, muted items, selected item with selection fill and a 3 px rule. */
+body.abp-application-layout, .lpx-content-container, .lpx-topbar-container .lpx-topbar, .lpx-footbar-container .lpx-footbar,
+.lpx-hr-title, .lpx-avatar .lpx-avatar-icon, .lpx-timeline .lpx-timeline-item .lpx-timeline-badge { background-color: var(--kai-color-bg-canvas); }
+.lpx-topbar-container, .lpx-footbar-container, .lpx-sidebar, .lpx-sidebar .lpx-logo-container, .lpx-brand-name,
+.lpx-sidebar-container .lpx-sidebar .lpx-nav .lpx-nav-menu, .lpx-mobile-navbar, .user-menu-groups, .lpx-mobile-nav-items, .lpx-login-area { background-color: var(--kai-color-bg-surface); }
+.lpx-topbar-container, .lpx-footbar-container { box-shadow: none; }
+.lpx-topbar-container .lpx-topbar, .lpx-footbar-container .lpx-footbar, .lpx-content-wrapper { border-color: var(--kai-color-border-subtle); }
+.lpx-sidebar { color: var(--kai-color-text-muted); border-right: 1px solid var(--kai-color-border-subtle); }
+.lpx-brand-name, .lpx-brand-name.lpx-login-name, .lpx-main-title { color: var(--kai-color-text-default); }
+.lpx-nav, .lpx-menu-item, .lpx-nav-menu .lpx-menu-item-link, .lpx-mobile-navbar .user-menu .lpx-icon, .lpx-avatar .lpx-avatar-icon { color: var(--kai-color-text-muted); }
+.lpx-menu-item:hover, .lpx-nav-menu .lpx-menu-item-link:hover, .lpx-menu-item:hover .dd-icon, .lpx-nav-menu .lpx-menu-item-link:hover .dd-icon { color: var(--kai-color-text-default); background-color: var(--kai-color-bg-sunken); }
+.lpx-menu-item.selected, .lpx-nav-menu .lpx-menu-item-link.selected, .lpx-nav-menu .lpx-menu-item-link.expanded,
+.lpx-nav-menu .lpx-inner-menu-item .lpx-menu-item-link.selected, .lpx-inner-menu-item .lpx-menu-item-link.selected {
+  color: var(--kai-color-text-default); font-weight: 600; background-color: var(--kai-color-selection-bg); box-shadow: inset 3px 0 0 var(--kai-color-selection-rule); }
+.lpx-menu-filter, .lpx-menu-filter .menu-filter-input, .lpx-menu-filter .menu-filter-input:focus, .lpx-menu-filter .menu-filter-input:active {
+  background: var(--kai-color-bg-canvas); color: var(--kai-color-text-default); border-color: var(--kai-color-border-strong); }
+.lpx-menu-filter .menu-filter-input::placeholder { color: var(--kai-color-text-muted); }
+.lpx-nav-menu { scrollbar-color: var(--kai-color-border-strong) var(--kai-color-bg-surface); }
+.lpx-breadcrumb-item, .lpx-footbar-container .lpx-footbar .lpx-footbar-copyright, .lpx-footbar-container .lpx-footbar .lpx-footbar-copyright a,
+.lpx-footbar-container .lpx-footbar .lpx-footbar-solo-links a, .lpx-footer, .lpx-footer a, .lpx-timeline .lpx-timeline-item .lpx-timeline-label { color: var(--kai-color-text-muted); }
+.lpx-breadcrumb-item a:hover, .lpx-breadcrumb-item:hover { color: var(--kai-color-text-default); }
+.lpx-breadcrumb-separator { background: var(--kai-color-border-subtle); }
+.lpx-footbar-container .lpx-footbar .lpx-footbar-solo-links a, .lpx-footer { border-color: var(--kai-color-border-subtle); }
+.lpx-breadcrumb-dropdown, .dropdown-menu { background-color: var(--kai-color-bg-surface); color: var(--kai-color-text-default); border: 1px solid var(--kai-color-border-subtle); box-shadow: var(--kai-shadow-overlay); }
+.dropdown-item { color: var(--kai-color-text-default); }
+.dropdown-item:hover, .dropdown-item:focus { background-color: var(--kai-color-bg-sunken); color: var(--kai-color-text-default); }
+.lpx-sidebar a:focus-visible, .lpx-topbar a:focus-visible, .lpx-topbar button:focus-visible, .lpx-menu-item-link:focus-visible {
+  outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: -2px; }
+body, pre code, .card-body, .modal-body, .form-select { scrollbar-color: var(--kai-color-border-strong) var(--kai-color-bg-canvas); }
+
+/* DevExtreme under Bootstrap 5 (found by the ABP 10.7 check): LeptonX Lite ships Bootstrap's reboot unlayered, so its rules beat
+   DevExtreme's own layer. Its universal border-box broke Popup heights (content collapsed, toolbar drawn mid-dialog) and pager
+   sizes. revert-layer hands these properties back to DevExtreme's dx layer, or to the browser default where DevExtreme sets none,
+   which is what DevExtreme is built and tested against. Only DevExtreme's own elements; app content in templates keeps Bootstrap. */
+:is(.dx-widget, .dx-overlay-wrapper, .dx-overlay-content),
+:is(.dx-widget, .dx-overlay-wrapper, .dx-overlay-content) :is([class*="dx-"], [class*="dxdi-"], [class*="dx-gantt"], svg, svg *, table, tbody, tr, td, th, input, textarea),
+:is(.dx-widget, .dx-overlay-wrapper, .dx-overlay-content) :is([class*="dx-"], [class*="dxdi-"])::before,
+:is(.dx-widget, .dx-overlay-wrapper, .dx-overlay-content) :is([class*="dx-"], [class*="dxdi-"])::after { box-sizing: revert-layer; }
+/* Bootstrap colours every link through --bs-link-color-rgb (#355dff), which beats the dx and kai layers inside DevExtreme
+   (grid command links, HTML editor content). Scoped to DevExtreme so KAI's own links (navigation, citations) keep the kai layer. */
+:is(.dx-widget, .dx-overlay-content) a { color: var(--kai-color-text-link); }
+:is(.dx-widget, .dx-overlay-content) a:hover { color: var(--kai-color-action-primary-hover); }
