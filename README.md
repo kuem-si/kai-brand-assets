@@ -1,7 +1,7 @@
-# KAI brand assets · identity-v1.7.0
+# KAI brand assets · identity-v1.8.0
 
 Official logo, app icon, favicon, token and template files for **KAI**, the B2B AI operational platform by KUEM.
-Read `guidelines/KAI-brand-guidelines-identity-v1.7.0.pdf` before using any file.
+Read `guidelines/KAI-brand-guidelines-identity-v1.8.0.pdf` before using any file.
 
 | Folder | Contents |
 | --- | --- |
@@ -12,14 +12,21 @@ Read `guidelines/KAI-brand-guidelines-identity-v1.7.0.pdf` before using any file
 | `app-icons/web` | PWA icons (192, 512, maskable 512), Apple touch icon and a manifest snippet. |
 | `favicons` | `favicon.svg`, `favicon.ico` (16/32/48) and PNGs, plus an HTML snippet. |
 | `tokens` | `kai.tokens.css` (custom properties for light, dark and high-contrast modes) and resolved JSON per mode, including breakpoints (`breakpoint.*`), elevation shadows (`shadow.*`) and native elevation (`elevation.*`). |
-| `tokens/android`, `tokens/apple`, `tokens/devextreme` | Platform adapters generated from the same tokens: `KaiTokens.kt` and colour resources for Jetpack Compose and Android views, `KaiTokens.swift` and `KaiColors.xcassets` for SwiftUI, and for DevExtreme 26.1.6: ThemeBuilder metadata per mode, the KAI widget layer `kai-devextreme.css`, the chart theme `kai-dx-viz.json` with `kai-dx-viz-theme.js`, and `kai-leptonx-lite.css` for ABP with LeptonX Lite. |
+| `tokens/android`, `tokens/apple`, `tokens/devextreme` | Platform adapters generated from the same tokens: `KaiTokens.kt` and colour resources for Jetpack Compose and Android views, `KaiTokens.swift` and `KaiColors.xcassets` for SwiftUI, and for DevExtreme 26.2.3: ThemeBuilder metadata per mode, the KAI widget layer `kai-devextreme.css`, the chart theme `kai-dx-viz.json` with `kai-dx-viz-theme.js`, and `kai-leptonx-lite.css` for ABP with LeptonX Lite. |
 | `icons/state` | The 14 KAI state icons (AI information types and system states): `svg/` for web (`currentColor`), `android/` VectorDrawable XML, `ios/KaiStateIcons.xcassets` (template rendering). 24 px grid, tested at 16, 20 and 24 px. |
 | `icons/status` | The 5 KAI status marks (critical, warning, success, information, unknown) in the same three formats: `svg/`, `android/`, `ios/KaiStatusIcons.xcassets`. The shape carries the meaning; pair each mark with a word. |
 | `templates` | 1200 × 630 link-preview image, 1024 px social avatar, HTML email signature with logo. |
 | `templates/office` | Microsoft Office templates: `kai-deck.potx` (16:9 slides), `kai-report.dotx`, `kai-letter.dotx` and `kai-product-sheet.dotx` (A4). They use IBM Plex as theme fonts and fall back to Arial when Plex is not installed. |
 | `guidelines` | Brand guidelines (PDF). |
 
-## What is new in identity-v1.7.0
+## What is new in identity-v1.8.0
+- `tokens/devextreme` now targets DevExtreme 26.2.3 and ABP LeptonX Lite 6.0.0 (ABP 11.0, .NET 11). The files for DevExtreme 26.1.6 and LeptonX Lite 5.7.1 are removed; use identity-v1.7.0 if your app stays on those versions.
+- ThemeBuilder metadata per mode (279 variables, all still valid Generic variables in ThemeBuilder 26.2.3), regenerated with ThemeBuilder 26.2.3. Build the theme CSS from it with DevExtreme ThemeBuilder 26.2.3 under your own DevExtreme licence; it is not included.
+- `kai-leptonx-lite.css`: checked against LeptonX Lite 6.0.0, whose shell CSS is unchanged from 5.7.1. Add it, after `kai.tokens.css`, to the LeptonX Lite global style bundle.
+- Every DevExtreme widget was screenshotted and audited again on 26.2.3, standalone and inside a real ABP 11.0 + LeptonX Lite 6.0.0 app.
+- Logos, app icons, favicons, state icons, status marks, templates and token values are unchanged from identity-v1.7.0, apart from the version line in each file comment.
+
+## Earlier: identity-v1.7.0
 - A complete DevExtreme 26.1.6 theme in `tokens/devextreme`: ThemeBuilder metadata for every widget group (279 variables per mode), the KAI widget layer `kai-devextreme.css` (focus rings, strong boundaries, selection cues beyond colour, high contrast, forced colours), and a chart theme for all charts, gauges, maps and flow charts (`kai-dx-viz.json`, registered with `kai-dx-viz-theme.js` through DevExtreme's public theme API).
 - `kai-leptonx-lite.css`: the ABP LeptonX Lite 5.7.1 shell in KAI colours. Add it, after `kai.tokens.css`, to the LeptonX Lite global style bundle; it is not in a cascade layer, so it wins over LeptonX Lite's own CSS.
 - The DevExtreme theme CSS itself is not included: build it from the metadata with DevExtreme ThemeBuilder 26.1.6 under your own DevExtreme licence.

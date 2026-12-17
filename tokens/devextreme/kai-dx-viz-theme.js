@@ -1,4 +1,4 @@
-// Registers the KAI viz theme and palettes for DevExtreme 26.1.6 SVG widgets (ADR 0020).
+// Registers the KAI viz theme and palettes for DevExtreme 26.2.3 SVG widgets (ADR 0020).
 // SVG widgets (charts, gauges, RangeSelector, Sparkline, Bullet, VectorMap, Funnel, Sankey, TreeMap) write colours as
 // SVG attributes, so CSS cannot theme them reliably. registerTheme/registerPalette/currentTheme are DevExtreme's public
 // configuration API: nothing in DevExtreme is patched. Values: themebuilder/kai-dx-viz.json (generated from tokens by build-themes.mjs).

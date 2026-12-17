@@ -1,4 +1,4 @@
-/* KAI DevExtreme 26.1.6 widget layer (Generic base). APPROVED in ADR 0020; the rules carried over from
+/* KAI DevExtreme 26.2.3 widget layer (Generic base). APPROVED in ADR 0020; the rules carried over from
    kai-layer.css keep their earlier approvals (ADR 0006, 0013, 0014). Values come ONLY from --kai-* tokens, so this one file
    serves light, dark, light-HC and dark-HC; the mode-specific base comes from the ThemeBuilder theme in layer(dx)
    (themebuilder/kai-variables.mjs). DevExtreme's JavaScript is never patched: everything here is CSS on DevExtreme's

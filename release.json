@@ -2,9 +2,14 @@
   "schemaVersion": 1,
   "product": "kai",
   "kind": "assets",
-  "version": "1.7.0",
-  "tag": "identity-v1.7.0",
-  "approvedBy": "docs/decisions/0021-release-identity-v1.7.0.md",
+  "version": "1.8.0",
+  "tag": "identity-v1.8.0",
+  "approvedBy": "docs/decisions/0022-devextreme-26-2-leptonx-lite-6-and-release-identity-v1.8.0.md",
+  "source": {
+    "repository": "kuem-si/kai-visual-identity",
+    "tag": "identity-v1.8.0",
+    "commit": "1fd502e94a8b4a0e95c3750940945d98408e6c84"
+  },
   "outputs": [
     {
       "path": "LICENSE-TOKENS.txt",
@@ -12,15 +17,15 @@
     },
     {
       "path": "LICENSE.md",
-      "sha256": "42b81f0811749538b50089b59e273d514a3e4c2a5a28861f60a9de808daf5d93"
+      "sha256": "73d3b03b6e22de8ab780b1942358ec92c076dcd7b4f90c2ae4d6d07e5d9c2b0d"
     },
     {
       "path": "MANIFEST.sha256",
-      "sha256": "32c4abc8100abe1728e25bc75282a783bd670102ae97a06e07095f587dc6fdd9"
+      "sha256": "6e16a623034387b62fbe1d5bd50a75e6cda121f9934be438b7b761ad264e0db3"
     },
     {
       "path": "README.md",
-      "sha256": "1211531b4c2b27936a477448b1415514bbe46c124e406ace809368c07911645c"
+      "sha256": "4536cabe2b16ca4e123d70be08f86da26b1ad25054ebea658d2b94abe7fdcc2d"
     },
     {
       "path": "app-icons/android/play-store-512.png",
@@ -28,15 +33,15 @@
     },
     {
       "path": "app-icons/android/res/drawable/kai_ic_launcher_foreground.xml",
-      "sha256": "2048f9e93e04f0edd3f41370e9e07d6370bb5641104a957719ab877b5b01a95c"
+      "sha256": "2b440949bf20132d97dae64ef19c154cb026d00c90b84bc0e8a5dfe8373ace76"
     },
     {
       "path": "app-icons/android/res/drawable/kai_ic_launcher_monochrome.xml",
-      "sha256": "640450a3881136bd8ff0cdad0567e30fd2d47fbcf3c4dbb9a0da6b9d6db28403"
+      "sha256": "1a45a5e5d0f6bd9c5711a0b24affd79cde4940fa2289f12e7fa52c17f902fa68"
     },
     {
       "path": "app-icons/android/res/drawable/kai_ic_notification.xml",
-      "sha256": "55076f862df91c18c4f0f3f20cacbfb91c9cc429c642b2fa0237ed3547d78015"
+      "sha256": "22baa0639c0d1fbf4b99d2706bb740a71041e1926636476e8d1f9831e9f5a0dd"
     },
     {
       "path": "app-icons/android/res/mipmap-anydpi-v26/ic_launcher.xml",
@@ -112,7 +117,7 @@
     },
     {
       "path": "app-icons/master/kai-app-icon.svg",
-      "sha256": "0ed378e4d86a4867e9d4aaae3669ae2cd5eaa178e4aa06724ab385bf428b3195"
+      "sha256": "bbd2e07d290d2ac20d25f9ba83fec04662aa6981195ee67b375ab92b7c69a7a3"
     },
     {
       "path": "app-icons/web/apple-touch-icon.png",
@@ -152,71 +157,71 @@
     },
     {
       "path": "favicons/favicon.svg",
-      "sha256": "504219d81614d2492732dc1cd2f8fc3955dfba17b0256a18e53a1211fa17638e"
+      "sha256": "6e3491d42de5caaadc5d6426145876edcc63a0e546e85ff2fd1180dcff91a9a6"
     },
     {
       "path": "favicons/snippet.html",
       "sha256": "308e86e05c5f72ad985f5e8e719cee3caf93e126d4dde4f8f906bf1f11409cd0"
     },
     {
-      "path": "guidelines/KAI-brand-guidelines-identity-v1.7.0.pdf",
-      "sha256": "0097475ca6519df6f211629e9b205dacb8b0c40c5ca6b2e45fc9becd47e22dbe"
+      "path": "guidelines/KAI-brand-guidelines-identity-v1.8.0.pdf",
+      "sha256": "f060ade3c730abe25e52d3e4a3be5d72ec7c0407425a2462f6225b750829e434"
     },
     {
       "path": "icons/state/android/kai_state_ai_confirmed.xml",
-      "sha256": "ac3251452e6ec899d993be1d1be038b3105e1316ab76a8b276c47bf42f398fc4"
+      "sha256": "57a98341a6db5c3ab6bee3ab7cf674063f6d47ad914847dd9d1f27045c11febc"
     },
     {
       "path": "icons/state/android/kai_state_ai_context.xml",
-      "sha256": "bfa25a9710dbc8a943e0500fa593e62c9fdb9019d63c2774253f166f7c06261a"
+      "sha256": "e7f25471362078a642b3e9e37993bf94770bd61eb97439f5eccd9d7a8e7cc4e3"
     },
     {
       "path": "icons/state/android/kai_state_ai_evidence.xml",
-      "sha256": "01e1ae5dd6d2327bd8c285e13046b3aa3f468eaec06c6c864153e5163a3a2636"
+      "sha256": "0ff56d1eb4adcd5eaa9ef8a2f3a6896aea23e8777abe8fc6abc099ace95a566f"
     },
     {
       "path": "icons/state/android/kai_state_ai_inference.xml",
-      "sha256": "3785757ed9b4a73a3b19b2677483b9ca3038d6b5348cb686becac9e9d339360c"
+      "sha256": "c5e595b3a427933c249a49232f11cc08af54be2519ef2b56f3832e132d39c452"
     },
     {
       "path": "icons/state/android/kai_state_ai_observed.xml",
-      "sha256": "801d66295b653605f6effa04461b8e011cbdfea21e44f0fb32a09af8a3d7a98a"
+      "sha256": "6e2dd6a1b1db091b4af46a1f0d64ef41f6bc36ce8e6068f2ba660705d787c4bf"
     },
     {
       "path": "icons/state/android/kai_state_ai_recommendation.xml",
-      "sha256": "de7c6b24943c2cb2c287db92aa0a515fb3644cc568791de76e7d3b4f05ad7866"
+      "sha256": "f9f1e7227b8ddd46a7b50ac8784c19887d0a553e87d610215b33d929dbd3a2a2"
     },
     {
       "path": "icons/state/android/kai_state_ai_request.xml",
-      "sha256": "24a7e7a7a701524dec91d19d94cf312501003e82d4eebaa750c90e3676cedea4"
+      "sha256": "3521007229d9839875b2bf9ebad2decf862628e6cee6336100187ee13759cf01"
     },
     {
       "path": "icons/state/android/kai_state_sys_external.xml",
-      "sha256": "d705f57b2d0f33d7bdbef84f48dcff67f533ab90148b181212a3a2c711820b9a"
+      "sha256": "6e113aaf6d59f6678a04b71b1e4254c0d381c6be988c3adb0b5b41eb6eee4a6f"
     },
     {
       "path": "icons/state/android/kai_state_sys_failed.xml",
-      "sha256": "e7b6757561588ada92772264a7fd059bacbd75e09732dd1bd3c4b005c9da5513"
+      "sha256": "476dd87004c05f5b981aaf804fae9445a1894bec5c0503872f3a74a6a0e7e900"
     },
     {
       "path": "icons/state/android/kai_state_sys_insufficient_data.xml",
-      "sha256": "11fb9ced5f71aa6f58c42cae7dd8c0793870c326608b696b4796e279c0ce59b4"
+      "sha256": "ea008ce1e5272e179163ae8dafd8b94c26a582550f89bddd772598c059d76ec9"
     },
     {
       "path": "icons/state/android/kai_state_sys_interrupted.xml",
-      "sha256": "b7c0f1ac75a9bfd4ff3a45b01aa20b917bcf9c08cbace3aa3971fd90d1b026f0"
+      "sha256": "71c1bb66119d0a5d44d633bcfd21865c47486596bbcbaab57874eb60f9dd37ee"
     },
     {
       "path": "icons/state/android/kai_state_sys_local.xml",
-      "sha256": "2e66bb9659cd531afe69e91af3a19d4353321f88abf86c60c41eb172dcbcb85b"
+      "sha256": "b954dba3c7aeaa3225c30f50304d91b361697b9f1f86d2d37b49dc802027e26b"
     },
     {
       "path": "icons/state/android/kai_state_sys_permission_denied.xml",
-      "sha256": "717ca83f524fbaa35e2d17cb790c28a69decf54809810d42be6021e645f412cc"
+      "sha256": "c4b515675bafffa48b6d4d4896b5ca5541ed70895f17b50cc87371735e007a3a"
     },
     {
       "path": "icons/state/android/kai_state_sys_processing.xml",
-      "sha256": "c0976f748de64b2991033a9e99e09c152e6f13315e803ba84ea5d7d572c1b9e4"
+      "sha256": "5c65df5ea8c0c7d683acfe74cf7bcb2d7062ffbe89f4a298c2ff6663dd731cdf"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/Contents.json",
@@ -228,7 +233,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-confirmed.imageset/kai-ai-confirmed.svg",
-      "sha256": "cdf5f39b27364ae3ee6d0e8ce8cab75df2dd3eb9f63488136c4c4efaa6d90fe5"
+      "sha256": "40b995ff2bc126e6f0e346a0b6cf42f2ce89ddcfafe7643dd5536eb6b330b1bd"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-context.imageset/Contents.json",
@@ -236,7 +241,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-context.imageset/kai-ai-context.svg",
-      "sha256": "eef62a36baf57f64c7328289bccc0e25b1e0f98f48c7c262021d5588af150ebf"
+      "sha256": "e5f355249e453ef81b8ac7b7c36a7b09f06934e54fc06c12ae57e07c76c00c04"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-evidence.imageset/Contents.json",
@@ -244,7 +249,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-evidence.imageset/kai-ai-evidence.svg",
-      "sha256": "ba8a51487bac147fb3652f1dbba4db8bd7c9acd3208ec404b88dff5e98f374fb"
+      "sha256": "4445e690d5e104915c9d51f729e1443d663394655ad067a2b85b0df9ba00a741"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-inference.imageset/Contents.json",
@@ -252,7 +257,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-inference.imageset/kai-ai-inference.svg",
-      "sha256": "8c048951a758c8d9073e9be7cb6e32a49414240a3d6e5c71562cd9b967958513"
+      "sha256": "7bd25afaaa750605be29d87940316125779b50b8432c90809b7cd7237eadf89d"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-observed.imageset/Contents.json",
@@ -260,7 +265,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-observed.imageset/kai-ai-observed.svg",
-      "sha256": "e141c4e4770bdf438a890d4b45dcc6b787c5aa5d3f4bd7a511fbda682a61d2de"
+      "sha256": "28ed26b6ffa090fb9f31d2ba941301eafea59b53fafde7e426422015ed6f8013"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-recommendation.imageset/Contents.json",
@@ -268,7 +273,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-recommendation.imageset/kai-ai-recommendation.svg",
-      "sha256": "9745a9d07a21d8c243a75a7d4bbaa42fc2cae2a1319825560a0cf1f3a66c618c"
+      "sha256": "d017e367338354ac485359b911c04993ff156302f9d68f81012dc6bc318be192"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-request.imageset/Contents.json",
@@ -276,7 +281,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-ai-request.imageset/kai-ai-request.svg",
-      "sha256": "5c1fb3f982475754a93b325ea99777a1bafd728c32bee74f56c6ddcd8b5b06e3"
+      "sha256": "95f6cf2e1a5332167bf4c1969b6027e9125899c83fd6690cc8ac4b2be38d8a6e"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-external.imageset/Contents.json",
@@ -284,7 +289,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-external.imageset/kai-sys-external.svg",
-      "sha256": "71e05e19fde0f77e06515e43546df8954c503ba73ccdd6f22589c2a66ab6fbff"
+      "sha256": "75ff14f143c4df1ec16611d897c28cb602109871fbf43412e6d71f66eb6a3448"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-failed.imageset/Contents.json",
@@ -292,7 +297,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-failed.imageset/kai-sys-failed.svg",
-      "sha256": "6c729de83b66b7da19632d0024c08112d2d498d7221d3b5e704ea26aacc5f9f1"
+      "sha256": "385ed5a77668de4d6fc84246a63f61c1bead99ad65ce70d7fc217d780116f884"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-insufficient-data.imageset/Contents.json",
@@ -300,7 +305,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-insufficient-data.imageset/kai-sys-insufficient-data.svg",
-      "sha256": "26a78147953f51aa077a816e4bdcf6c755b32bf0056d50892a06cc8431044852"
+      "sha256": "5f6646a99040a133c79a9edb60d69800dc148d298ecb9cd13e4c6995bfb2f93e"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-interrupted.imageset/Contents.json",
@@ -308,7 +313,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-interrupted.imageset/kai-sys-interrupted.svg",
-      "sha256": "b357fd12fef5567ae416d32797ffc20e69fec91315b591ff1f61bc0ed4e90bf9"
+      "sha256": "8b3f65f224d284f603030426a20f101b04f65654522ac080d56032366cebb47e"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-local.imageset/Contents.json",
@@ -316,7 +321,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-local.imageset/kai-sys-local.svg",
-      "sha256": "16670447757c35c50876082687c0aab06a496da7109caa7c691ba485b045f72b"
+      "sha256": "917ba836e46d7ee69659dad7b4f8d19be4421578901a2603a9e56864eb218729"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-permission-denied.imageset/Contents.json",
@@ -324,7 +329,7 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-permission-denied.imageset/kai-sys-permission-denied.svg",
-      "sha256": "5926dde03ab9dd964e8e357b3f74b41365178a2b029ee49eede4c9e3798190e3"
+      "sha256": "60a96c7f537f5ee294c4f2b40f46a0ecd1248d519577ad6a9e86ae5b25e00941"
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-processing.imageset/Contents.json",
@@ -332,83 +337,83 @@
     },
     {
       "path": "icons/state/ios/KaiStateIcons.xcassets/kai-sys-processing.imageset/kai-sys-processing.svg",
-      "sha256": "de80e23ec8bf18ec91d2d33843515d5ab08ed344c68ed0e3b19fdb85a9e1e1c7"
+      "sha256": "250c5a22a79625dd0fe2babb9d523b66bd9430adee4316bd182bc7af36fd55a9"
     },
     {
       "path": "icons/state/svg/kai-ai-confirmed.svg",
-      "sha256": "ecdc49214a9d1fed758762a266dbb9f94ca9713b68da6f44373572576ba694ce"
+      "sha256": "1ab553b438b58681be630e31d1c922ca3c7eebcaa76fd8463271d1c3dc29e4ec"
     },
     {
       "path": "icons/state/svg/kai-ai-context.svg",
-      "sha256": "21bbfdf55b4055de015c99c9eccc647d35f57dec505aed35ba1d8e85f40faddb"
+      "sha256": "96217ecb7066162ebdc87aac6b3318eae5ecb61d148c6e32b2e9b8f2fa80f832"
     },
     {
       "path": "icons/state/svg/kai-ai-evidence.svg",
-      "sha256": "7ba7aae7716751316b6f341d6b4bc7c002cb83d6901051d1e95b03c83613bb77"
+      "sha256": "bcdf22297310dc14ade788b5f84be930036102816ebd9eda7227cf2dec0bf52f"
     },
     {
       "path": "icons/state/svg/kai-ai-inference.svg",
-      "sha256": "e02b10350847354b14796c0161ea102fe6d5187a71fb080b111dcf3f2c905594"
+      "sha256": "2d0e7a0a56a660764415f2317975cae2d39b9002f057f46df85b5f9f04bfa43d"
     },
     {
       "path": "icons/state/svg/kai-ai-observed.svg",
-      "sha256": "5c1969d7091873fbb6c576abba0827e5db14702be02a292bc26d5cc9e182c066"
+      "sha256": "495ab544910dcdf04e227d4fe3c27bb3dba0fcc19d4417b9a3f580b4f15057a7"
     },
     {
       "path": "icons/state/svg/kai-ai-recommendation.svg",
-      "sha256": "273fd9df647be8ffc53ebd572cab17ab9758eebd4ddc35d8cf8912787bddb48b"
+      "sha256": "2cfcd3ee94a4afa6c6b194c08ebb3c82c6f63fe2461fc49993b35f164a1d87b7"
     },
     {
       "path": "icons/state/svg/kai-ai-request.svg",
-      "sha256": "19bbe6205729464f5e547fe2c8cb41f9b1bf9c62659b0af9f0a95e271d438041"
+      "sha256": "ee15134d51306e385358190a24167276812177b2f9c3ae1c92682b3122bb5d81"
     },
     {
       "path": "icons/state/svg/kai-sys-external.svg",
-      "sha256": "fdf560593ea39b7bae2546b1ce4473c4c59d96aeada5c27301970577297680f4"
+      "sha256": "f8c6b5635bf74f551da1e5fd0b019bf9cbf952ca28b590dcd4b54ed902e7fec0"
     },
     {
       "path": "icons/state/svg/kai-sys-failed.svg",
-      "sha256": "f71b604ea29d1efe4ec88f9b1d71532fa106c1238fc77c8bf6485e6130abac76"
+      "sha256": "f5b15ac46adacbbca9df38093d19d853bb384d3c9f94e6b449729f32fef1acb3"
     },
     {
       "path": "icons/state/svg/kai-sys-insufficient-data.svg",
-      "sha256": "43381a41d075640d40b7b8c685af27fa6729ba770a5862001602b63182af018d"
+      "sha256": "13b7a9e1d2af63ddf550b2b301ad01cc368988b020f7fc2a498033ffe5fed3a7"
     },
     {
       "path": "icons/state/svg/kai-sys-interrupted.svg",
-      "sha256": "01e811316ca9b2e6d319c11a5b74e22454101951ebf4262980d2b3da502fc44b"
+      "sha256": "76ff6dd7d6c60d7541fd4d75d4e41dec7081a04bcf9d4b8059bbfe6af80eded0"
     },
     {
       "path": "icons/state/svg/kai-sys-local.svg",
-      "sha256": "8aec27c725aa1e2d75ab70d77bff5d6adc4b7e9c4209aedb4f9c028b9d7f686f"
+      "sha256": "67bfe075ebfe18f69196381f0dc128da17af67b86a0ab729e120a3e78321530e"
     },
     {
       "path": "icons/state/svg/kai-sys-permission-denied.svg",
-      "sha256": "7ee260d8ac10af6ee0ec1757c7a72b78aa5133724af0232f4074f34c70f99c75"
+      "sha256": "fe0a69373ae39036bbbb599385ef91b66cbc0e01a339388766ab0d102dd05906"
     },
     {
       "path": "icons/state/svg/kai-sys-processing.svg",
-      "sha256": "62ada2c6b21920661644579943cc452518be034cc09f9c95404e4a93a6dc97e0"
+      "sha256": "c4ac042523b0cabb3c765774ca462f1894d210645684516f359883b95cac7d80"
     },
     {
       "path": "icons/status/android/kai_status_critical.xml",
-      "sha256": "08ac8795c57b768be068c939cc7874805893a0d4de85b446dcad01b44fdff81a"
+      "sha256": "eecc663cdf149e7c220cc7087a374a9bc60bde684593d0aa5e6cfea0f4fe0b12"
     },
     {
       "path": "icons/status/android/kai_status_info.xml",
-      "sha256": "e3a1b03612f2e8ba9ced786accd62499a61f0382450c5b591d93b2adaef18df6"
+      "sha256": "50b89cb378713603491e31b4956dd4e2bc99e39f28d921dedd12826de2f5c4f1"
     },
     {
       "path": "icons/status/android/kai_status_success.xml",
-      "sha256": "f1066993550a823fba159b3166de0ffbfe5a0852a32316e3058155ad1aedf353"
+      "sha256": "07359a877c10b61c6294be1f75a7874600aec31726a8f961dc0553b58c808499"
     },
     {
       "path": "icons/status/android/kai_status_unknown.xml",
-      "sha256": "9ef721ac61e7472cbbfe64b4e171e7376f51ee488c4b9ff19735f3a6af014042"
+      "sha256": "bf3a5ef92d985ae5f7f034bf87e5e20a3322daa4aa3ee2d354fe3112f580948f"
     },
     {
       "path": "icons/status/android/kai_status_warning.xml",
-      "sha256": "113989b222d41e5eeb25c1a19a03fd2adccc1a5671f9460105e3944ce08776eb"
+      "sha256": "6b65b3228e6c23aa2c60371622b790c5147b65cf557d4cc8702fd5b00e835fc1"
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/Contents.json",
@@ -420,7 +425,7 @@
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-critical.imageset/kai-status-critical.svg",
-      "sha256": "31e98ca5bedb2f239e63de137791c05072187028bb66821c3d1d143f37f2cff1"
+      "sha256": "ddb6d75a895b91ee4613444a27b57e5529db23bfc8341aaca8a9b4f534118c07"
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-info.imageset/Contents.json",
@@ -428,7 +433,7 @@
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-info.imageset/kai-status-info.svg",
-      "sha256": "8da8a5ba8a3973880fdc5d6d3b225823a3512baeda67111f391ddb2684a9af82"
+      "sha256": "e31ee4d2b7cee4c0c002f54a20031960692db00337e66a48748e7ff387ab2439"
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-success.imageset/Contents.json",
@@ -436,7 +441,7 @@
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-success.imageset/kai-status-success.svg",
-      "sha256": "6fbaef4bc773eff7db4b47380b001dc8d237abe2cb1bd8605152948656dde1d9"
+      "sha256": "9be48d60c828272b7e077812c2b9016687ddb92361b544af29701a589a73bef9"
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-unknown.imageset/Contents.json",
@@ -444,7 +449,7 @@
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-unknown.imageset/kai-status-unknown.svg",
-      "sha256": "5c3d8f8fbc88b12d92444a8b7baf17a471caf0f4f54759b690ef341cb096ec50"
+      "sha256": "4a36507164c519ab8683605b3c88bd1d9a35b36f47b9f83dd637631418c6034d"
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-warning.imageset/Contents.json",
@@ -452,27 +457,27 @@
     },
     {
       "path": "icons/status/ios/KaiStatusIcons.xcassets/kai-status-warning.imageset/kai-status-warning.svg",
-      "sha256": "7bb477e5e5fd3e59fa98d33914e151b8724fe80803e0c1882ab8f0f913d9a8c3"
+      "sha256": "1ce8a9c9a231354171b723f33d0619cb30f2d1698c27e4cc5557f5991a6b415d"
     },
     {
       "path": "icons/status/svg/kai-status-critical.svg",
-      "sha256": "e1d1e8d2c343e0d5025f8592f9c30b074247b4dbf951991a840ab2983e1c309d"
+      "sha256": "e440b451709d32b263781f5b8117d8adb7be937a35a7ad3f79d55d77395edb85"
     },
     {
       "path": "icons/status/svg/kai-status-info.svg",
-      "sha256": "405eec17a16ad482ae97eaa4d0f1baf09fd919caff8ef1de830184a4de7fbbef"
+      "sha256": "967d9fa915007afdd38013ea8c900a80fa5483dbe24c3c8e28dcabadacc3eaaf"
     },
     {
       "path": "icons/status/svg/kai-status-success.svg",
-      "sha256": "70808cf52760c59d30a658c6b9402838c61c83c6a45e60a088f4172a1ff78ab1"
+      "sha256": "2468e9851d08bac5f07dc57f6cb32b41420c8578e275fb785ed8d51877816f37"
     },
     {
       "path": "icons/status/svg/kai-status-unknown.svg",
-      "sha256": "d1977e118f184dc4d068532988f5f3c4f34d8e529cd1c9fa8197e4033079cb47"
+      "sha256": "6cf5788f7963c718208e438e4a0ec50f366d4cbe6a4c81ae42e611f27af61911"
     },
     {
       "path": "icons/status/svg/kai-status-warning.svg",
-      "sha256": "68f2a78dc03bc02bc17884061ab04fe9cb08d89f657eeb7c3bcd874160d4eb2a"
+      "sha256": "bc737c883a26ff68fea4b6239e1f7874f2d9f7df12269e48d93aeb2568c97a03"
     },
     {
       "path": "logos/png/kai-lockup-black-128h.png",
@@ -652,83 +657,83 @@
     },
     {
       "path": "logos/svg/kai-lockup-black.svg",
-      "sha256": "cb2fd0d9427fb3a75580d06f86694b9a1de582cea6fa4f0ca89b698526248f4b"
+      "sha256": "009ec52180162c21d23e8c47f3cf5a65d2e6bbcecd5dd08c652d687a84391516"
     },
     {
       "path": "logos/svg/kai-lockup-endorsed-black.svg",
-      "sha256": "dc11e0508065d70e88ae27fdd41794dca96ef7f3e70362f324ebaf1e350a4213"
+      "sha256": "785e6befc4908267cc9976eb0d4fd004dd5ede434164f14280a43e8faeb548d1"
     },
     {
       "path": "logos/svg/kai-lockup-endorsed-on-dark.svg",
-      "sha256": "a4034927775ddd7960b1d39f06848ab9cced60c805cfd93593d99de6ed75489a"
+      "sha256": "06d2b76113a08ea43e3ddb588cb8fb230e42644f2bd45de718606ea56f7a3037"
     },
     {
       "path": "logos/svg/kai-lockup-endorsed-positive.svg",
-      "sha256": "fca7536e9d230895e043467ae67a2525bedee96538427570b48512f982b7f242"
+      "sha256": "c0af0b39e953a48ce90b04f1fc1ca0f75f908174ed2f0c7eb483ba4b7f2d1dd8"
     },
     {
       "path": "logos/svg/kai-lockup-endorsed-white.svg",
-      "sha256": "72beaa4aa38907683bc2b79cbf4abe496df34820f42ab049956fb89006f96446"
+      "sha256": "ce4bb3897762693c23fed88fa0523c29ad919eeb3c7abdcc2b42033b24870f6e"
     },
     {
       "path": "logos/svg/kai-lockup-on-dark.svg",
-      "sha256": "5579163fc4c9a3da57fa1918c9bdc9650504fefd477a1aa186016b61a26aa65b"
+      "sha256": "e618ef2acf0a33710cc999ba2c663f75f008e06709ff9c3ecb409b67079229c3"
     },
     {
       "path": "logos/svg/kai-lockup-positive.svg",
-      "sha256": "8283235fab6746c8000e300540be7d5b688e66452b2b3549083826fda3fc0a1b"
+      "sha256": "e3f49b0471d05b350ac0169adf04d59db74c0011845a7dae27b7f3761cf683b9"
     },
     {
       "path": "logos/svg/kai-lockup-white.svg",
-      "sha256": "0175b548135617a74d18ea287a52b554377fe78b5a60f3d0431904beaa53870e"
+      "sha256": "294a1f8f3b8a1a26cd09a2233799f0a0526c3f30201defbb0e69069b37cbd6c4"
     },
     {
       "path": "logos/svg/kai-symbol-black.svg",
-      "sha256": "9a1dbc29d424f152f5316fc155ecc86f47a660cc90245281e8dabe33e32f8866"
+      "sha256": "3247e6e4b27e90c1fa8e698482942dd459f698e6ce41c871f3dce0fe9b77d849"
     },
     {
       "path": "logos/svg/kai-symbol-on-dark.svg",
-      "sha256": "b9a54508e52845f4e6f361a75e69c317c434eb9d01d3eb00a05b88f036ea895a"
+      "sha256": "555cc261b4136b425d5cafd528fb74211c80b28e5fc9757c16ce62311af58d9c"
     },
     {
       "path": "logos/svg/kai-symbol-positive.svg",
-      "sha256": "bfa6a6995420839686e47cddc868bf891fd2dc163fb920fa8695106e4408cef2"
+      "sha256": "8a476d83d497481613971d040af850027263ffcdba819d83123ab77d6f3397af"
     },
     {
       "path": "logos/svg/kai-symbol-small-black.svg",
-      "sha256": "bc50e232bc95919406c7a55110711758e18d9401278b98272dbffcfbd46aa878"
+      "sha256": "4ee2e5620e4da7ec4c5bb63bfc7328e8871fa138d1955e9438d2c33a9d265dac"
     },
     {
       "path": "logos/svg/kai-symbol-small-on-dark.svg",
-      "sha256": "08f5afaad7ed8241ce889c8028b98b455ccf61fcb326eb485614ed7cc7cd9d67"
+      "sha256": "934e5e9705a8d090139526ac18155f1bb57a6bf36e4ea8db71b62dca5100174b"
     },
     {
       "path": "logos/svg/kai-symbol-small-positive.svg",
-      "sha256": "1fe3910656743f64733b8a34fcc6615b6b7413a9155670ca9fbf2c9e2bda1806"
+      "sha256": "f66c04ae2e71901688b7e160d7224e4f021b2c266668a71b6a312752ace2ba4f"
     },
     {
       "path": "logos/svg/kai-symbol-small-white.svg",
-      "sha256": "5d98c5ef208002042b07c8f001896628acbdb6f94b6ceb78583e6218963af0cf"
+      "sha256": "81ac3744e15e9e927d3cf53f7aa6db7dccb6791e6df803ff60b0759cfb86a638"
     },
     {
       "path": "logos/svg/kai-symbol-white.svg",
-      "sha256": "01752b1c25a5a88f717af9d98eaaac3178b951b8d66e58fec0039958c6dc5d38"
+      "sha256": "393a196b664b12b76df1fca7219a48c4fcf50d7ba9cbdf961298c61f71936d03"
     },
     {
       "path": "logos/svg/kai-wordmark-black.svg",
-      "sha256": "c25e1566978168819fc8a79d9f28baae5431dc9f09611893c077e2781dca2b10"
+      "sha256": "c3b45389f09f725541743cd55a6230ddef7a3c3a3f4e2a01482675015aa00d87"
     },
     {
       "path": "logos/svg/kai-wordmark-on-dark.svg",
-      "sha256": "8233b76f1b6dec2cba1066e447b52ed6f58365dc8d025f6224efa6a1767c3679"
+      "sha256": "2244108109878e499127ce4816c1fc7e682d525312f77ab4b7acca9164daa481"
     },
     {
       "path": "logos/svg/kai-wordmark-positive.svg",
-      "sha256": "58fe86ee08e343ba5a5e8979ed0dc01a643690df0c5d05c96aa6dd7fa50950b6"
+      "sha256": "8f9751f565ac041cad5059894771bcc03815dc7374fee4e7881856bbd91faf97"
     },
     {
       "path": "logos/svg/kai-wordmark-white.svg",
-      "sha256": "f551979c0743179fc4a3d99d04fbafc49e784f22a7d811aef1df0ca08d46a836"
+      "sha256": "73c4f0bb31686946de2f62d792329d56a9e827220a5a608234359cf935308005"
     },
     {
       "path": "templates/email-signature-logo@2x.png",
@@ -740,19 +745,19 @@
     },
     {
       "path": "templates/office/kai-deck.potx",
-      "sha256": "5be8b66be69e50640170ee5e7da9562ad12d32f9dd7583248a8c8eb5677118ef"
+      "sha256": "ae5fe95afb386a6675fa6f85f49168be29d300edb9f52cb1326dd1131bafb425"
     },
     {
       "path": "templates/office/kai-letter.dotx",
-      "sha256": "05a4e1ac0ed0d476e729c1478e05e202269a5c099a6a1f764b0ac4fc19d334d8"
+      "sha256": "e41cd0059decab2d799e5b678f78290891c0c3c0132237172ecc99c458be8804"
     },
     {
       "path": "templates/office/kai-product-sheet.dotx",
-      "sha256": "e5ebc1f595424ef7a8ef8fd8d7830cb9a5d51c103904626a3ffb3f2c22d7cbd2"
+      "sha256": "ca8b2e105eb71556c410d913e98a2c5765037de20e73441f13cf05832f720f2d"
     },
     {
       "path": "templates/office/kai-report.dotx",
-      "sha256": "665a56a09a53b3ac7331d7612aacf3ae110e5308da91f9433be76bf1db7004ea"
+      "sha256": "41cd8ea7665ecce463acfa47379f07bb334749bc389213324699554f09c5ce23"
     },
     {
       "path": "templates/og-image-1200x630.png",
@@ -1124,39 +1129,39 @@
     },
     {
       "path": "tokens/devextreme/kai-devextreme.css",
-      "sha256": "77a3ccb694488083a329014f5b1bdda324ebdd2317eb4cf3e214c1f80bfc8cea"
+      "sha256": "02cee580ea466d1d03360a04047779a4270abb8dce4fb61670fa1924f767a35a"
     },
     {
       "path": "tokens/devextreme/kai-dx-viz-theme.js",
-      "sha256": "8b7aa97cfaa44d5dca9181823bff66cdceabd08eb36836c10206155a104a9155"
+      "sha256": "14879aec5d16355c8f9bdf7a2464b42f35f7c53bcdce4089088939791d55e830"
     },
     {
       "path": "tokens/devextreme/kai-dx-viz.json",
-      "sha256": "093834e17c4062181c8ff7144114b27519ddccadcc89ed7f406cd1aad87f4da8"
+      "sha256": "ed4b52be9f0073147270423a372ddec73100e843b8ef220d04872d0dac6e6bc9"
     },
     {
       "path": "tokens/devextreme/kai-leptonx-lite.css",
-      "sha256": "7be2f3fc4e75029fd9997098e73ffead0bbe90d1bbfa0c800f6b45ff730f3297"
+      "sha256": "252f844a8b2928bb0bcd605dcb4a37d1500b85cab72c2ef876ea98b805a666a6"
     },
     {
       "path": "tokens/devextreme/themebuilder-kai-dark-hc.json",
-      "sha256": "1dce62b9ceb43f471917c0be211c96182d9b034242398d79f5315fa87a4df26c"
+      "sha256": "967c62d88e44cf0fe630223642a76071489cb138c7731094d8472ff232bc73d3"
     },
     {
       "path": "tokens/devextreme/themebuilder-kai-dark.json",
-      "sha256": "e36bb46a0ea1a7e90587d39611a4c4da4ec1feb557373a8c5549ef5c9f6f61be"
+      "sha256": "24501003adcfdf068b4cf92467dd3c906324de6d64fd0d8c2ae6dff2aee8e0c9"
     },
     {
       "path": "tokens/devextreme/themebuilder-kai-light-hc.json",
-      "sha256": "209111c3e0a4d978558d72e9530b94774e0911eb0096cec7df97b0f73d97ae3e"
+      "sha256": "d3ef62444141ea2089c789d9d542ffce2e1142cfaec3c713bca1fd4c796c0af9"
     },
     {
       "path": "tokens/devextreme/themebuilder-kai-light.json",
-      "sha256": "981cb59130122d618e5a15af00e4436eec8bcd97baede50427a75708da6a3a6a"
+      "sha256": "2245f28012ffe32f97d6294bf8ca07bc628627fd38340a3307df9c3caf7b3c24"
     },
     {
       "path": "tokens/kai.tokens.css",
-      "sha256": "9fda026b6dc531f7f0473b78895a1bd7840506ef1bacd3c4fe7fcd60f1717734"
+      "sha256": "eeab05b22c9e0d2a7b49a0b2abfa0a078b5287d6bb1f8d3fbc9fd0f4ea268b98"
     },
     {
       "path": "tokens/kai.tokens.dark-hc.json",
@@ -1174,10 +1179,5 @@
       "path": "tokens/kai.tokens.light.json",
       "sha256": "0dd4c8af3114bf015772ef614cb4534ab0ae38e4ae1778c9ac218c264e0f288f"
     }
-  ],
-  "source": {
-    "repository": "kuem-si/kai-visual-identity",
-    "tag": "identity-v1.7.0",
-    "commit": "2a08bc91d070ebb5d6da8c8072dcbf3e00c3e301"
-  }
+  ]
 }
