@@ -1,6 +1,7 @@
-/* KAI -> ABP LeptonX Lite 5.7.1 shell mapping.
+/* KAI -> ABP LeptonX Lite 6.0.0 shell mapping (ABP 11.0).
    Status: APPROVED adapter (ADR 0006, ADR 0020) on APPROVED token values (ADR 0005); unlayered since ADR 0020 (see below). Requires dist/web/kai.tokens.css.
-   --lpx-* names were read from Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite 5.7.1 (nuget.org package, 2026-11-10);
+   --lpx-* names were read from Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite 5.7.1 (nuget.org package, 2026-11-10) and
+   re-checked against 6.0.0 (2026-12-17: the embedded layout, abp and js bundles are byte-identical to 5.7.1; only Bootstrap changed);
    --bs-* are Bootstrap 5.3 custom properties used by LeptonX Lite pages and ABP modules. Re-check on any upgrade.
    Standalone KAI only: inside Nexavia the host shell and tokens win (ADR 0002) and this file is not loaded.
    Not in a cascade layer: ABP's bundling emits LeptonX Lite's own CSS unlayered, and unlayered rules beat every layer, so a
@@ -56,7 +57,7 @@
 .card { --bs-card-bg: var(--kai-color-bg-surface); --bs-card-border-color: var(--kai-color-border-subtle); --bs-card-border-radius: var(--kai-radius-card); }
 .form-control, .form-select { border-color: var(--kai-color-border-strong); border-radius: var(--kai-radius-control); }
 
-/* LeptonX Lite 5.7.1 colours its shell with fixed Sass values (#161616 side, #f5f5f7 content, #9198a5 menu text), not with
+/* LeptonX Lite 6.0.0 (as 5.7.1) colours its shell with fixed Sass values (#161616 side, #f5f5f7 content, #9198a5 menu text), not with
    --lpx-* variables, so the shell follows KAI only through these rules. They use LeptonX Lite's own selectors and win on
    load order. Shell look per ADR 0012: surface side menu, muted items, selected item with selection fill and a 3 px rule. */
 body.abp-application-layout, .lpx-content-container, .lpx-topbar-container .lpx-topbar, .lpx-footbar-container .lpx-footbar,
