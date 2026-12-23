@@ -3,7 +3,10 @@
    serves light, dark, light-HC and dark-HC; the mode-specific base comes from the ThemeBuilder theme in layer(dx)
    (themebuilder/kai-variables.mjs). DevExtreme's JavaScript is never patched: everything here is CSS on DevExtreme's
    documented class names, verified against real renders in integrations/web/catalog.mjs.
-   Load order, declared once before any stylesheet:  @layer shell, dx, kai, overrides;  No unscoped !important. */
+   Load order, declared once before any stylesheet:  @layer shell, dx, kai, overrides;  No unscoped !important.
+   Refinements at the end APPROVED in ADR 0023 (corrections found in a real ABP 11 / LeptonX Lite 6.0.0 application, in KAI's own
+   tokens and shapes). Invariant, checked by tools/check-layer.mjs on every build: a rule that sets the horizontal padding of
+   .dx-texteditor-input lists the same selector ending in .dx-placeholder::before, and the other way round (placeholder twin). */
 @layer kai {
   /* ---------- Type ----------
      The typeface comes from ThemeBuilder ($base-font-family). Do not set font-family on .dx-widget here: layer(kai) beats
@@ -355,5 +358,211 @@
     .dx-state-focused.dx-button, .dx-texteditor.dx-state-focused, .dx-list .dx-list-item.dx-state-focused { outline-color: Highlight; }
     .dx-list-item.dx-list-item-selected, .dx-treeview-node.dx-state-selected > .dx-treeview-item, .dx-datagrid .dx-row.dx-selection > td { forced-color-adjust: none; background: Highlight; color: HighlightText; }
     .dx-checkbox-checked .dx-checkbox-icon, .dx-switch-on-value .dx-switch-handle::before, .dx-slider-range.dx-slider-range-visible { forced-color-adjust: none; background-color: Highlight; }
+  }
+
+  /* ==== Refinements (ADR 0023) =====================================================================================
+     DevExtreme faults found by people checking the widgets in a real ABP 11 / LeptonX Lite 6.0.0 application (Nexavia Enterprise,
+     Nexavia ADRs 0022 and 0023, 2026-12-18 to 22) that KAI's layer has too, re-checked in KAI's catalogue in light, dark, light-hc
+     and dark-hc. Only the corrections are taken: KAI's colours, radii (control 6 px, xs 2 px), focus ring, selection style and
+     elevation stay as approved; Nexavia's pill shapes and chart geometry are not taken. They come after the rules above on purpose.
+     Numbers follow Nexavia's list so the two can be compared; faults KAI does not have are listed as such. */
+
+  /* 1. Labelled outlined editors: the label pieces follow the editor's radius. */
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label { border-radius: inherit; }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-before { border-start-start-radius: inherit; border-end-start-radius: inherit; }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-after { border-start-end-radius: inherit; border-end-end-radius: inherit; }
+  /* 2. (Pill label offsets: KAI editors are not pills, so DevExtreme's own label offsets stay.) */
+  /* 3. High contrast: KAI's outlined editors have a 2 px border, but with a label that border is drawn by the label pieces,
+     which stayed 1 px. */
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > :where(.dx-label-before, .dx-label-after) { border-width: 2px; }
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-before { border-inline-end-width: 0; }
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-after { border-inline-start-width: 0; }
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label { border-bottom-width: 2px; }
+  /* 4. Focus on labelled outlined editors: the label text straddles the top border, so the ring 2 px outside the editor cut
+     through it. The notched border itself becomes the focus indicator, in the focus-ring token at focus width (3 px in high
+     contrast). An invalid editor keeps its critical colour at the same width. */
+  .dx-texteditor.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused { outline: none; }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > :where(.dx-label-before, .dx-label-after) { border-block-width: var(--kai-border-width-focus); }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-before { border-inline-start-width: var(--kai-border-width-focus); }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-after { border-inline-end-width: var(--kai-border-width-focus); }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label { border-bottom-width: var(--kai-border-width-focus); }
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > :where(.dx-label-before, .dx-label-after) { border-block-width: var(--kai-border-width-focus-hc); }
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-before { border-inline-start-width: var(--kai-border-width-focus-hc); }
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-after { border-inline-end-width: var(--kai-border-width-focus-hc); }
+  :root[data-kai-theme$="-hc"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label { border-bottom-width: var(--kai-border-width-focus-hc); }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused:not(.dx-invalid) > .dx-texteditor-label > :where(.dx-label-before, .dx-label, .dx-label-after) { border-color: var(--kai-color-focus-ring); }
+
+  /* 5. Grid keyboard focus: the overlay box sat on the cell edge, over the grid lines of both neighbours. KAI's rule for lists,
+     grids and trees is a ring drawn inside: the box border goes transparent (DevExtreme sizes the overlay with it) and the ring is
+     an inset shadow in the focus-ring token, 3 px in high contrast. */
+  :is(.dx-datagrid-focus-overlay, .dx-treelist-focus-overlay) { border-color: transparent; border-radius: var(--kai-radius-xs); box-shadow: inset 0 0 0 var(--kai-border-width-focus) var(--kai-color-focus-ring); }
+  :root[data-kai-theme$="-hc"] :is(.dx-datagrid-focus-overlay, .dx-treelist-focus-overlay) { box-shadow: inset 0 0 0 var(--kai-border-width-focus-hc) var(--kai-color-focus-ring); }
+
+  /* 6. One focus style for outlined and filled text editors, as for the labelled ones (4): the editor's border turns to the
+     focus-ring token at focus width (the extra pixel is an inset shadow, so nothing moves) and there is no outside ring. The
+     ring 2 px outside a focus-coloured border drew two concentric lines (doubled on filled editors). Cell and filter-row editors
+     keep the grid overlay (5); invalid editors keep their critical border; the two date boxes inside a DateRangeBox take no style
+     of their own (20 marks the edited half). Buttons, check boxes and other controls keep the ring. */
+  .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox) { outline: none; }
+  .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox):not(.dx-invalid):not(:where(.dx-editor-cell, .dx-datagrid-filter-row, .dx-treelist-filter-row) *) {
+    border-color: var(--kai-color-focus-ring); box-shadow: inset 0 0 0 calc(var(--kai-border-width-focus) - 1px) var(--kai-color-focus-ring); }
+  .dx-daterangebox .dx-datebox.dx-state-focused { outline: none; }
+  /* A focused invalid editor keeps its critical colour, and its border still thickens to focus width, so focus stays visible
+     (labelled editors get the width from 4). */
+  .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-invalid.dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox):not(:where(.dx-editor-cell, .dx-datagrid-filter-row, .dx-treelist-filter-row) *) {
+    box-shadow: inset 0 0 0 calc(var(--kai-border-width-focus) - 1px) var(--kai-color-status-critical-fg); }
+  :root[data-kai-theme$="-hc"] .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-invalid.dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox):not(:where(.dx-editor-cell, .dx-datagrid-filter-row, .dx-treelist-filter-row) *) {
+    box-shadow: inset 0 0 0 calc(var(--kai-border-width-focus-hc) - 2px) var(--kai-color-status-critical-fg); }
+  /* High contrast: the border is already 2 px, one inset pixel more gives the 3 px of the high-contrast ring. */
+  :root[data-kai-theme$="-hc"] .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox):not(.dx-invalid):not(:where(.dx-editor-cell, .dx-datagrid-filter-row, .dx-treelist-filter-row) *) {
+    box-shadow: inset 0 0 0 calc(var(--kai-border-width-focus-hc) - 2px) var(--kai-color-focus-ring); }
+
+  /* 7. (Search boxes and filter row: KAI does not move the input padding, so DevExtreme's own indents still pair.) */
+
+  /* 8. Underlined editors have no shape for a ring: the ring drew a rectangle round the field. The underline becomes focus-width. */
+  .dx-texteditor.dx-editor-underlined.dx-state-focused { outline: none; }
+  .dx-texteditor.dx-editor-underlined.dx-state-focused:not(.dx-invalid) { border-bottom-color: var(--kai-color-focus-ring); box-shadow: 0 calc(var(--kai-border-width-focus) - 1px) 0 var(--kai-color-focus-ring); }
+  :root[data-kai-theme$="-hc"] .dx-texteditor.dx-editor-underlined.dx-state-focused:not(.dx-invalid) { box-shadow: 0 calc(var(--kai-border-width-focus-hc) - 1px) 0 var(--kai-color-focus-ring); }
+
+  /* 9. Focused list and tree items (drop-down lists, header filter, column chooser, TreeView, FileManager folders): the inset
+     ring ran under the floating scrollbar. It moves 1 px further in, with the xs radius, and tree rings get the high-contrast
+     width too (their state class is on the node, the ring on the item). While a list scrolls, its items stop short of the
+     scrollbar (10 px, see 10); DevExtreme hides the scrollbar inline when nothing overflows, and then the list keeps its width. */
+  :is(.dx-state-focused, :focus-within) > * .dx-list-item.dx-state-focused,
+  :is(.dx-state-focused, :focus-within) .dx-treeview-node.dx-state-focused > .dx-treeview-item { outline-offset: -3px; border-radius: var(--kai-radius-xs); }
+  :root[data-kai-theme$="-hc"] :is(.dx-state-focused, :focus-within) .dx-treeview-node.dx-state-focused > .dx-treeview-item { outline-width: var(--kai-border-width-focus-hc); }
+  .dx-list:has(> .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollbar-vertical:not([style*="display: none"])) > .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollable-content,
+  .dx-treeview > .dx-scrollable:has(> .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollbar-vertical:not([style*="display: none"])) > .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollable-content { padding-inline-end: 10px; }
+
+  /* 10. Simulated scrollbars: ThemeBuilder's 8 px thumb widened to 15 px over a tinted track on hover and covered list content.
+     A slim thumb (4 px, 6 px while hovered or dragged) in KAI's scrollbar colours (above) on a clear track, inside a 10 px lane. */
+  .dx-scrollable-scroll-content { border-radius: var(--kai-radius-full); }
+  .dx-scrollbar-vertical .dx-scrollable-scroll { width: 10px; padding: 3px; }
+  .dx-scrollbar-horizontal .dx-scrollable-scroll { height: 10px; padding: 3px; }
+  .dx-scrollbar-vertical.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover), .dx-scrollbar-vertical.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover) .dx-scrollable-scroll { width: 12px; }
+  .dx-scrollbar-horizontal.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover), .dx-scrollbar-horizontal.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover) .dx-scrollable-scroll { height: 12px; }
+  .dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover) { background-color: transparent; }
+  .dx-scrollbar-hoverable.dx-state-hover .dx-scrollable-scroll-content { background-color: var(--kai-color-text-muted); }
+
+  /* 11. Rounded gauge bars, opt-in: class kai-gauge-rounded on the gauge's host element (owner, 2026-12-23: KAI's chart style
+     otherwise stays). Value bar and track are stroked in their own colour with round joins, so a 2 px bar with a 14 px stroke
+     reads as a 16 px bar with round ends; the white gaps go. Value: data.series.1 (override --kai-gauge-value); track: bg.sunken.
+     Set valueIndicator.size to about 2. */
+  .kai-gauge-rounded :is(.dxg-main-bar, .dxg-back-bar) { stroke-width: var(--kai-gauge-bar-round, 14px); stroke-linejoin: round; }
+  .kai-gauge-rounded .dxg-main-bar { fill: var(--kai-gauge-value, var(--kai-color-data-series-1)); stroke: var(--kai-gauge-value, var(--kai-color-data-series-1)); }
+  .kai-gauge-rounded .dxg-back-bar { fill: var(--kai-color-bg-sunken); stroke: var(--kai-color-bg-sunken); }
+  .kai-gauge-rounded .dxg-space-bar { display: none; }
+
+  /* 12. Chat tool calls (26.2): the compiled title and chevron colour is a fixed grey; muted text instead. */
+  .dx-chat-tool-call-view .dx-accordion-item-title, .dx-chat-tool-call-view .dx-accordion-item-title::before { color: var(--kai-color-text-muted); }
+
+  /* 13. NumberBox spin buttons: ThemeBuilder fills each half edge to edge and rings it with a square focus-coloured box on hover,
+     which crossed the editor border and read as a second focus ring. Each half is an inset chip (xs radius) tinted from the
+     default text colour on hover and pressed, with no ring; outlined in high contrast. */
+  .dx-numberbox-spin-up.dx-numberbox-spin-button { padding: 4px 4px 1px 2px; }
+  .dx-numberbox-spin-down.dx-numberbox-spin-button { padding: 1px 4px 4px 2px; }
+  .dx-rtl :is(.dx-numberbox-spin-up, .dx-numberbox-spin-down).dx-numberbox-spin-button { padding-inline: 4px 2px; }
+  .dx-numberbox-spin-button :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) { position: relative; border-radius: var(--kai-radius-xs); }
+  .dx-numberbox-spin-button.dx-state-hover :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) { box-shadow: none; background-color: color-mix(in srgb, var(--kai-color-text-default) 10%, transparent); color: var(--kai-color-text-default); }
+  .dx-numberbox-spin-button.dx-state-active :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) { background-color: color-mix(in srgb, var(--kai-color-text-default) 18%, transparent); color: var(--kai-color-text-default); }
+  :root[data-kai-theme$="-hc"] .dx-numberbox-spin-button:is(.dx-state-hover, .dx-state-active) :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) { box-shadow: inset 0 0 0 1px var(--kai-color-text-default); }
+
+  /* 14. DropDownButton: the ring on the focused segment (often the narrow arrow, where focus stays after opening the menu) was a
+     lopsided half ring that doubled the divider and ran into the menu. The ring goes round the whole button; the focused segment
+     of a split button is tinted; while the menu is open there is no ring (focus is in the menu). */
+  .dx-dropdownbutton .dx-buttongroup-item.dx-state-focused, .dx-dropdownbutton .dx-buttongroup .dx-button.dx-state-focused { outline: none; }
+  .dx-dropdownbutton .dx-buttongroup.dx-state-focused { outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: 2px; border-radius: var(--kai-radius-control); }
+  :root[data-kai-theme$="-hc"] .dx-dropdownbutton .dx-buttongroup.dx-state-focused { outline-width: var(--kai-border-width-focus-hc); }
+  .dx-dropdownbutton:has([aria-expanded="true"]) .dx-buttongroup.dx-state-focused { outline: none; }
+  .dx-dropdownbutton .dx-buttongroup.dx-state-focused .dx-dropdownbutton-toggle.dx-state-focused,
+  .dx-dropdownbutton .dx-buttongroup.dx-state-focused:has(.dx-dropdownbutton-toggle) .dx-dropdownbutton-action.dx-state-focused,
+  .dx-dropdownbutton .dx-dropdownbutton-toggle[aria-expanded="true"], .dx-dropdownbutton .dx-buttongroup-item:only-child[aria-expanded="true"] { background-color: var(--kai-color-bg-sunken); }
+  /* High contrast: the 2 px outlined-button border also restored the start border DevExtreme removes from every segment but the
+     first, so dividers were 4 px. */
+  :root[data-kai-theme$="-hc"] .dx-buttongroup-item.dx-button-mode-outlined:not(.dx-buttongroup-first-item, .dx-chat-suggestions *) { border-inline-start-width: 0; }
+  /* The menu was only as wide as its button and cut labels short ("Sav..."): at least 10 rem, and long items wrap. */
+  .dx-dropdownbutton-popup-wrapper > .dx-overlay-content { min-width: 10rem; }
+  .dx-dropdownbutton-popup-wrapper .dx-list-item-content { white-space: normal; overflow-wrap: anywhere; }
+
+  /* 15. ButtonGroup: the ring 2 px outside a segment crossed its neighbours and doubled the divider. It is drawn inside the segment
+     (KAI's inset rule for parts of a group); a tint already means "selected" there. */
+  .dx-buttongroup:not(.dx-dropdownbutton .dx-buttongroup) .dx-buttongroup-item.dx-state-focused { outline-offset: calc(-2px - var(--kai-border-width-focus)); }
+  :root[data-kai-theme$="-hc"] .dx-buttongroup:not(.dx-dropdownbutton .dx-buttongroup) .dx-buttongroup-item.dx-state-focused { outline-width: var(--kai-border-width-focus-hc); outline-offset: -5px; }
+
+  /* 16. (Gallery arrows: KAI never sets a font on .dx-widget, so the icon font is intact.) */
+
+  /* 17. Chat (26.2): suggestion chips and message attachments carry a blurred drop shadow; KAI keeps shadows for its two
+     elevation levels only (ADR 0014). The attachment gets a border instead. */
+  .dx-chat-suggestions .dx-buttongroup-item.dx-button { box-shadow: none; }
+  .dx-chat .dx-chat-file { box-shadow: none; border: 1px solid var(--kai-color-border-subtle); }
+  :root[data-kai-theme$="-hc"] .dx-chat .dx-chat-file { border-color: var(--kai-color-border-strong); }
+
+  /* 18. Two theme colours below 4.5:1 found by axe: the Form "optional" mark (a fixed accent tint) and Gantt resource labels
+     (white on #999). */
+  .dx-field-item-optional-mark { color: var(--kai-color-text-muted); }
+  .dx-gantt .dx-gantt-taskRes { color: var(--kai-color-text-default); background-color: var(--kai-color-bg-sunken); }
+  :root[data-kai-theme$="-hc"] .dx-gantt .dx-gantt-taskRes { box-shadow: inset 0 0 0 1px var(--kai-color-border-strong); }
+
+  /* 19. (Scheduler appointments already have KAI's xs radius.) */
+
+  /* 20. Drop-down buttons (DateBox, DateRangeBox, SelectBox, DropDownBox, ColorBox): ThemeBuilder draws a full-height chip that
+     filled whenever the pointer was anywhere over the editor. It is the spin-button chip of 13: inset, xs radius, tinted only
+     while the button itself is hovered (10 %) or pressed or open (18 %), outlined in high contrast. DevExtreme marks only the
+     editor as hovered, so the button uses :hover. */
+  .dx-dropdowneditor-button { padding-block: 4px; padding-inline: 2px 4px; }
+  .dx-dropdowneditor .dx-dropdowneditor-icon { width: 26px; border-color: transparent; border-radius: var(--kai-radius-xs); background-color: transparent; color: var(--kai-color-text-muted); }
+  .dx-dropdowneditor-button:is(:hover, .dx-state-hover) .dx-dropdowneditor-icon { background-color: color-mix(in srgb, var(--kai-color-text-default) 10%, transparent); color: var(--kai-color-text-default); }
+  :is(.dx-dropdowneditor-button:active, .dx-dropdowneditor-button.dx-state-active, .dx-dropdowneditor-active .dx-dropdowneditor-button) .dx-dropdowneditor-icon { background-color: color-mix(in srgb, var(--kai-color-text-default) 18%, transparent); color: var(--kai-color-text-default); opacity: 1; }
+  :root[data-kai-theme$="-hc"] :is(.dx-dropdowneditor-button:hover, .dx-dropdowneditor-button:active, .dx-dropdowneditor-button.dx-state-active, .dx-dropdowneditor-active .dx-dropdowneditor-button) .dx-dropdowneditor-icon { box-shadow: inset 0 0 0 1px var(--kai-color-text-default); }
+  /* DateRangeBox: each half drew a 1 px line on hover (repeating the editor's hover border) and focus. Hover now changes only the
+     editor border; the focus line stays, because it shows which date is edited, as a focus-width line in the focus-ring token
+     3 px above the border. Underlined range boxes keep DevExtreme's line. */
+  .dx-daterangebox .dx-datebox:is(.dx-editor-outlined, .dx-editor-filled)::before { width: calc(100% - 16px); height: var(--kai-border-width-focus); margin: 0 8px; bottom: 3px; border: 0; border-radius: var(--kai-radius-xs); background-color: transparent; }
+  .dx-daterangebox .dx-datebox:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused::before { background-color: var(--kai-color-focus-ring); }
+  .dx-daterangebox :is(.dx-datebox.dx-invalid, .dx-invalid .dx-datebox):is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused::before { background-color: var(--kai-color-status-critical-fg); }
+  :root[data-kai-theme$="-hc"] .dx-daterangebox .dx-datebox:is(.dx-editor-outlined, .dx-editor-filled)::before { height: var(--kai-border-width-focus-hc); }
+
+  /* 21. Custom editor buttons (the buttons option: password eye, unit or action buttons): 32 px circles flush with the editor end,
+     whose ring was clipped to an arc through the editor border and whose hover tint was invisible. The chip of 13 and 20: 26 px,
+     xs radius, inset, tinted on hover and pressed, the focus ring drawn inside the chip. */
+  .dx-texteditor-buttons-container > .dx-button:not(.dx-dropdowneditor-button) { width: 26px; min-width: 26px; height: 26px; margin: 4px 3px; border-color: transparent; border-radius: var(--kai-radius-xs); background-color: transparent; color: var(--kai-color-text-muted); }
+  .dx-texteditor-buttons-container > .dx-button:not(.dx-dropdowneditor-button) .dx-button-content { padding: 3px; }
+  .dx-texteditor-buttons-container > .dx-button:not(.dx-dropdowneditor-button) .dx-icon { color: inherit; }
+  .dx-texteditor-buttons-container > .dx-button.dx-state-hover:not(.dx-dropdowneditor-button) { background-color: color-mix(in srgb, var(--kai-color-text-default) 10%, transparent); color: var(--kai-color-text-default); }
+  .dx-texteditor-buttons-container > .dx-button.dx-state-active:not(.dx-dropdowneditor-button) { background-color: color-mix(in srgb, var(--kai-color-text-default) 18%, transparent); color: var(--kai-color-text-default); }
+  .dx-texteditor-buttons-container > .dx-button.dx-state-focused:not(.dx-dropdowneditor-button) { outline-offset: -2px; color: var(--kai-color-text-default); }
+  :root[data-kai-theme$="-hc"] .dx-texteditor-buttons-container > .dx-button:is(.dx-state-hover, .dx-state-active):not(.dx-state-focused):not(.dx-dropdowneditor-button) { box-shadow: inset 0 0 0 1px var(--kai-color-text-default); }
+
+  /* 22. DateRangeBox labels in high contrast: the strip that hides the border behind each label was sized for a 1 px border, so a
+     line of the 2 px border ran through "Start date" and "End date". It is sized from the border width. */
+  .dx-daterangebox.dx-editor-outlined { --_kai-drb-border: 1px; }
+  :root[data-kai-theme$="-hc"] .dx-daterangebox.dx-editor-outlined { --_kai-drb-border: 2px; }
+  .dx-daterangebox.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) .dx-label::before { top: calc(-1 * var(--_kai-drb-border) - .5px); height: calc(var(--_kai-drb-border) + 2px); }
+  .dx-daterangebox.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) .dx-label > span { position: relative; }
+
+  /* 23. Placeholder twin: DevExtreme draws the placeholder as .dx-placeholder::before beside the input and restates the input's
+     padding. KAI sets no input padding today; tools/check-layer.mjs refuses a future rule that moves one without the other, so an
+     empty focused editor never shows its caret inside the placeholder's first letter. */
+
+  /* 24. (KAI only, found while re-checking 1 to 4.) Read-only labelled outlined editors: KAI's dashed read-only border was set on the
+     editor itself, whose border DevExtreme switches off when the label pieces draw it; the dashed style brought it back at the
+     3 px default width, through the label text. The dash goes on the label pieces instead, in the strong border colour like the
+     unlabelled read-only editor. */
+  .dx-texteditor.dx-state-readonly.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) { border-style: none; }
+  .dx-texteditor.dx-state-readonly.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-state-focused):not(.dx-invalid) > .dx-texteditor-label > :where(.dx-label-before, .dx-label, .dx-label-after) { border-style: dashed; border-color: var(--kai-color-border-strong); }
+  .dx-texteditor.dx-state-readonly.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > :where(.dx-label-before, .dx-label, .dx-label-after) { border-style: dashed; }
+
+  /* Forced colours drop box shadows: the grid overlay and editors go back to Highlight borders or outlines. */
+  @media (forced-colors: active) {
+    .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > :where(.dx-label-before, .dx-label, .dx-label-after) { border-color: Highlight; }
+    :is(.dx-datagrid-focus-overlay, .dx-treelist-focus-overlay) { border-color: Highlight; }
+    .dx-texteditor.dx-editor-underlined.dx-state-focused { border-bottom: 3px solid Highlight; }
+    .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) { outline: 2px solid Highlight; outline-offset: -2px; }
+    .dx-scrollable-scroll-content { background-color: CanvasText; }
+    .dx-numberbox-spin-button:is(.dx-state-hover, .dx-state-active) :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) { outline: 1px solid Highlight; outline-offset: -1px; }
+    :is(.dx-dropdowneditor-button:hover, .dx-dropdowneditor-button:active, .dx-dropdowneditor-button.dx-state-active, .dx-dropdowneditor-active .dx-dropdowneditor-button) .dx-dropdowneditor-icon { outline: 1px solid Highlight; outline-offset: -1px; }
+    .dx-daterangebox .dx-datebox.dx-state-focused::before { background-color: Highlight; }
+    .kai-gauge-rounded .dxg-main-bar { fill: Highlight; stroke: Highlight; }
+    .kai-gauge-rounded .dxg-back-bar { fill: Canvas; stroke: CanvasText; stroke-width: 1px; }
   }
 }
