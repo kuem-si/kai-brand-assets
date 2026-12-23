@@ -1,7 +1,7 @@
-# KAI brand assets · identity-v1.8.0
+# KAI brand assets · identity-v2.0.0
 
 Official logo, app icon, favicon, token and template files for **KAI**, the B2B AI operational platform by KUEM.
-Read `guidelines/KAI-brand-guidelines-identity-v1.8.0.pdf` before using any file.
+Read `guidelines/KAI-brand-guidelines-identity-v2.0.0.pdf` before using any file.
 
 | Folder | Contents |
 | --- | --- |
@@ -12,14 +12,20 @@ Read `guidelines/KAI-brand-guidelines-identity-v1.8.0.pdf` before using any file
 | `app-icons/web` | PWA icons (192, 512, maskable 512), Apple touch icon and a manifest snippet. |
 | `favicons` | `favicon.svg`, `favicon.ico` (16/32/48) and PNGs, plus an HTML snippet. |
 | `tokens` | `kai.tokens.css` (custom properties for light, dark and high-contrast modes) and resolved JSON per mode, including breakpoints (`breakpoint.*`), elevation shadows (`shadow.*`) and native elevation (`elevation.*`). |
-| `tokens/android`, `tokens/apple`, `tokens/devextreme` | Platform adapters generated from the same tokens: `KaiTokens.kt` and colour resources for Jetpack Compose and Android views, `KaiTokens.swift` and `KaiColors.xcassets` for SwiftUI, and for DevExtreme 26.2.3: ThemeBuilder metadata per mode, the KAI widget layer `kai-devextreme.css`, the chart theme `kai-dx-viz.json` with `kai-dx-viz-theme.js`, and `kai-leptonx-lite.css` for ABP with LeptonX Lite. |
+| `tokens/android`, `tokens/apple`, `tokens/devextreme` | Platform adapters generated from the same tokens: `KaiTokens.kt` and colour resources for Jetpack Compose and Android views, `KaiTokens.swift` and `KaiColors.xcassets` for SwiftUI, and for DevExtreme 26.2.3: ThemeBuilder metadata per mode, the KAI widget layer `kai-devextreme.css`, the chart theme `kai-dx-viz.json` with `kai-dx-viz-theme.js`, `kai-leptonx-lite.css` for ABP with LeptonX Lite, and `kai-leptonx-lite-sidebar.css` for the optional dark sidebar. |
 | `icons/state` | The 14 KAI state icons (AI information types and system states): `svg/` for web (`currentColor`), `android/` VectorDrawable XML, `ios/KaiStateIcons.xcassets` (template rendering). 24 px grid, tested at 16, 20 and 24 px. |
 | `icons/status` | The 5 KAI status marks (critical, warning, success, information, unknown) in the same three formats: `svg/`, `android/`, `ios/KaiStatusIcons.xcassets`. The shape carries the meaning; pair each mark with a word. |
 | `templates` | 1200 × 630 link-preview image, 1024 px social avatar, HTML email signature with logo. |
 | `templates/office` | Microsoft Office templates: `kai-deck.potx` (16:9 slides), `kai-report.dotx`, `kai-letter.dotx` and `kai-product-sheet.dotx` (A4). They use IBM Plex as theme fonts and fall back to Arial when Plex is not installed. |
 | `guidelines` | Brand guidelines (PDF). |
 
-## What is new in identity-v1.8.0
+## What is new in identity-v2.0.0
+- Dark sidebar ("semi-dark"): an optional third appearance control next to Theme and High contrast. With `data-kai-sidebar="dark"` on `<html>` and a light page, the side menu uses KAI's dark values (dark high contrast when high contrast is on) while the top bar, content, dialogs and menus stay light. It changes nothing in the dark theme. No new colour: the sidebar reuses the approved dark and dark high-contrast tokens. `kai.tokens.css` carries the blocks for any element marked `data-kai-region="sidebar"`; for ABP, load `tokens/devextreme/kai-leptonx-lite-sidebar.css` after `kai.tokens.css` and before `kai-leptonx-lite.css`.
+- `kai-devextreme.css`: corrections found by checking DevExtreme widgets in a real ABP 11 app. Text editors show focus with their own border in the focus colour instead of a second ring outside it (labelled editors no longer have the ring cut through the label); grid, list and tree focus rings sit inside the cell or item; NumberBox spin buttons, drop-down buttons and editor buttons are inset chips with visible hover; DropDownButton and ButtonGroup focus rings fit the group; slim scrollbars that no longer cover list content; Form "optional" marks, Gantt resource labels and Chat tool calls reach 4.5:1; DateRangeBox labels and dividers in high contrast. An opt-in class `kai-gauge-rounded` gives gauges round bar ends.
+- `kai-leptonx-lite.css`: the LeptonX Lite 6.0.0 parts its variables do not reach now follow the tokens: flat top and footer bars, the product lockup without an overlapping text name, an open menu group no longer looks selected, modals and their backdrop and close button, check boxes, fields with KAI's focus ring, dropdowns, tables, pagination, links, brand and secondary buttons, native scrollbars and the login lockup.
+- KAI's colours, typefaces, logos, chart style and token values do not change. Major version because the dark sidebar adds an appearance setting, an `<html>` attribute and a file to load.
+
+## Earlier: identity-v1.8.0
 - `tokens/devextreme` now targets DevExtreme 26.2.3 and ABP LeptonX Lite 6.0.0 (ABP 11.0, .NET 11). The files for DevExtreme 26.1.6 and LeptonX Lite 5.7.1 are removed; use identity-v1.7.0 if your app stays on those versions.
 - ThemeBuilder metadata per mode (279 variables, all still valid Generic variables in ThemeBuilder 26.2.3), regenerated with ThemeBuilder 26.2.3. Build the theme CSS from it with DevExtreme ThemeBuilder 26.2.3 under your own DevExtreme licence; it is not included.
 - `kai-leptonx-lite.css`: checked against LeptonX Lite 6.0.0, whose shell CSS is unchanged from 5.7.1. Add it, after `kai.tokens.css`, to the LeptonX Lite global style bundle.

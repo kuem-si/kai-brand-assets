@@ -1,5 +1,6 @@
 /* KAI -> ABP LeptonX Lite 6.0.0 shell mapping (ABP 11.0).
-   Status: APPROVED adapter (ADR 0006, ADR 0020) on APPROVED token values (ADR 0005); unlayered since ADR 0020 (see below). Requires dist/web/kai.tokens.css.
+   Status: APPROVED adapter (ADR 0006, ADR 0020) on APPROVED token values (ADR 0005); unlayered since ADR 0020 (see below); shell surfaces
+   and the dark sidebar at the end APPROVED (ADR 0023). Requires dist/web/kai.tokens.css (and kai-leptonx-lite-sidebar.css for the dark sidebar).
    --lpx-* names were read from Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite 5.7.1 (nuget.org package, 2026-11-10) and
    re-checked against 6.0.0 (2026-12-17: the embedded layout, abp and js bundles are byte-identical to 5.7.1; only Bootstrap changed);
    --bs-* are Bootstrap 5.3 custom properties used by LeptonX Lite pages and ABP modules. Re-check on any upgrade.
@@ -9,7 +10,9 @@
    global style bundle after the theme files (AbpBundlingOptions, LeptonXLiteThemeBundles.Styles.Global, bundle.AddFiles(...)),
    so its :root rules come later than LeptonX Lite's and win on order. It only sets --lpx-* and --bs-* variables and a few
    Bootstrap components; DevExtreme and KAI rules stay in layers dx and kai. */
-:root {
+/* The second selector re-declares the mapping on the side menu for the dark sidebar (ADR 0023): a custom property that refers to
+   another one is resolved where it is declared, so without it the side menu would inherit values already resolved to the page mode. */
+:root, :root[data-kai-sidebar="dark"] .lpx-sidebar-container {
   --lpx-brand: var(--kai-color-action-primary);
   --lpx-primary: var(--kai-color-action-primary);
   --lpx-secondary: var(--kai-color-text-muted);
@@ -51,6 +54,7 @@
 }
 :root[data-kai-theme="dark"], :root[data-kai-theme="dark-hc"] { --lpx-logo: url("/images/kai/kai-lockup-on-dark.svg"); --lpx-logo-icon: url("/images/kai/kai-symbol-small-on-dark.svg"); }
 @media (prefers-color-scheme: dark) { :root:not([data-kai-theme]) { --lpx-logo: url("/images/kai/kai-lockup-on-dark.svg"); --lpx-logo-icon: url("/images/kai/kai-symbol-small-on-dark.svg"); } }
+:root[data-kai-sidebar="dark"] .lpx-sidebar-container { --lpx-logo: url("/images/kai/kai-lockup-on-dark.svg"); --lpx-logo-icon: url("/images/kai/kai-symbol-small-on-dark.svg"); }
 .btn-primary { --bs-btn-bg: var(--kai-color-action-primary); --bs-btn-border-color: var(--kai-color-action-primary); --bs-btn-color: var(--kai-color-text-on-action);
   --bs-btn-hover-bg: var(--kai-color-action-primary-hover); --bs-btn-hover-border-color: var(--kai-color-action-primary-hover); --bs-btn-hover-color: var(--kai-color-text-on-action);
   --bs-btn-active-bg: var(--kai-color-action-primary-pressed); border-radius: var(--kai-radius-control); }
@@ -70,7 +74,7 @@ body.abp-application-layout, .lpx-content-container, .lpx-topbar-container .lpx-
 .lpx-brand-name, .lpx-brand-name.lpx-login-name, .lpx-main-title { color: var(--kai-color-text-default); }
 .lpx-nav, .lpx-menu-item, .lpx-nav-menu .lpx-menu-item-link, .lpx-mobile-navbar .user-menu .lpx-icon, .lpx-avatar .lpx-avatar-icon { color: var(--kai-color-text-muted); }
 .lpx-menu-item:hover, .lpx-nav-menu .lpx-menu-item-link:hover, .lpx-menu-item:hover .dd-icon, .lpx-nav-menu .lpx-menu-item-link:hover .dd-icon { color: var(--kai-color-text-default); background-color: var(--kai-color-bg-sunken); }
-.lpx-menu-item.selected, .lpx-nav-menu .lpx-menu-item-link.selected, .lpx-nav-menu .lpx-menu-item-link.expanded,
+.lpx-menu-item.selected, .lpx-nav-menu .lpx-menu-item-link.selected,
 .lpx-nav-menu .lpx-inner-menu-item .lpx-menu-item-link.selected, .lpx-inner-menu-item .lpx-menu-item-link.selected {
   color: var(--kai-color-text-default); font-weight: 600; background-color: var(--kai-color-selection-bg); box-shadow: inset 3px 0 0 var(--kai-color-selection-rule); }
 .lpx-menu-filter, .lpx-menu-filter .menu-filter-input, .lpx-menu-filter .menu-filter-input:focus, .lpx-menu-filter .menu-filter-input:active {
@@ -101,3 +105,118 @@ body, pre code, .card-body, .modal-body, .form-select { scrollbar-color: var(--k
    (grid command links, HTML editor content). Scoped to DevExtreme so KAI's own links (navigation, citations) keep the kai layer. */
 :is(.dx-widget, .dx-overlay-content) a { color: var(--kai-color-text-link); }
 :is(.dx-widget, .dx-overlay-content) a:hover { color: var(--kai-color-action-primary-hover); }
+
+/* ==== Shell surfaces (ADR 0023) ===================================================================================
+   Carried over from the checks of the first ABP 11 / LeptonX Lite 6.0.0 application (Nexavia ADR 0022, 2026-12-18) and expressed
+   in KAI's own tokens, radii, focus ring, elevation and selection style (ADR 0012, ADR 0014): what LeptonX Lite 6.0.0 hardcodes
+   and the variables above do not reach. KAI's shell look does not change: surface side menu, canvas content, selection fill with
+   a 3 px rule for the current page. !important appears only where it replaces a vendor !important with the same selector. */
+/* An open group is not a selection (the current page is): no fill, default text. */
+.lpx-nav-menu .lpx-menu-item-link.expanded { color: var(--kai-color-text-default); background-color: transparent; box-shadow: none; font-weight: inherit; }
+.lpx-nav-menu .lpx-menu-item-link .lpx-menu-item-icon, .lpx-nav-menu .lpx-menu-item-link .dd-icon { color: inherit; }
+/* Top and footer bars: LeptonX draws them as the ends of a rounded, shadowed frame round the content; KAI's shell has no frame,
+   so they are flat and square with one hairline towards the content that scrolls under them. */
+.lpx-topbar-container .lpx-topbar { border-width: 0 0 1px; border-style: solid; border-radius: 0; }
+.lpx-footbar-container .lpx-footbar { border-width: 1px 0 0; border-style: solid; border-radius: 0; }
+:is(.lpx-topbar-container, .lpx-footbar-container, .lpx-content-container) { box-shadow: none; }
+.lpx-layout-login { background-color: var(--kai-color-bg-canvas); backdrop-filter: none; }
+/* Typography: IBM Plex Sans wherever the vendor sets "Inter". */
+.modal-header, .alert-heading, .lpx-nav-menu .menu-item .menu-item-text, .lpx-topbar, .lpx-mobile-navbar, .lpx-mobile-menu { font-family: var(--kai-font-family-sans); }
+/* Collapsed rail: the hover overlay keeps a hairline edge instead of the vendor's blurred 30 px shadow and light #e7e9ec ring
+   (a bright line in dark modes). */
+.hover-trigger .lpx-sidebar-container:hover { box-shadow: 1px 0 0 0 var(--kai-color-border-subtle); }
+/* Product slot: LeptonX expects a mark in --lpx-logo and draws the name as text beside it; KAI's --lpx-logo is the lockup (Q15),
+   which carries the name, so the text overlapped it. The text name stays for assistive technology only. */
+.lpx-sidebar .lpx-brand-name, .lpx-mobile-navbar .lpx-brand-name { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Login page: the account layout paints --lpx-logo-icon (the symbol) there; show the lockup. */
+.lpx-login-brand-text .lpx-brand-logo.lpx-login-logo, .lpx-brand-logo.lpx-login-logo { --lpx-logo-icon: var(--lpx-logo); width: min(100%, 22rem); height: 4rem; background-size: contain; background-position: center; }
+/* Native scrollbars: the vendor fixes a light thumb on a white track in every mode (white tracks in dark pages, also in text
+   areas and code blocks). Thumb in border.strong on a clear track, as DevExtreme's scrollbars (kai-devextreme.css). Chromium and
+   Firefox use scrollbar-color; Safari the ::-webkit-scrollbar rules. */
+:is(body, pre code, .lpx-demo-scrollspy, .card-body, .modal-body, .form-select) { scrollbar-color: var(--kai-color-border-strong) transparent; }
+:is(textarea, pre) { scrollbar-width: thin; }
+:is(body, pre code, .lpx-demo-scrollspy, .card-body, .modal-body, .form-select)::-webkit-scrollbar-thumb { background-color: var(--kai-color-border-strong); }
+:is(body, pre code, .lpx-demo-scrollspy, .card-body, .modal-body, .form-select)::-webkit-scrollbar-track { background-color: transparent; }
+/* LeptonX's own brand buttons (pink in the vendor CSS) take the primary action. */
+.btn-brand { --bs-btn-color: var(--kai-color-text-on-action); --bs-btn-bg: var(--kai-color-action-primary); --bs-btn-border-color: var(--kai-color-action-primary);
+  --bs-btn-hover-color: var(--kai-color-text-on-action); --bs-btn-hover-bg: var(--kai-color-action-primary-hover); --bs-btn-hover-border-color: var(--kai-color-action-primary-hover);
+  --bs-btn-active-bg: var(--kai-color-action-primary-pressed); border-radius: var(--kai-radius-control); }
+.btn-brand.soft, .btn-primary.soft { --bs-btn-color: var(--kai-color-text-link); --bs-btn-bg: var(--kai-color-selection-bg); --bs-btn-border-color: var(--kai-color-border-strong);
+  --bs-btn-hover-color: var(--kai-color-text-link); --bs-btn-hover-bg: var(--kai-color-bg-sunken); }
+.btn-secondary, .btn-light { --bs-btn-color: var(--kai-color-text-default); --bs-btn-bg: var(--kai-color-bg-surface); --bs-btn-border-color: var(--kai-color-border-strong);
+  --bs-btn-hover-color: var(--kai-color-text-default); --bs-btn-hover-bg: var(--kai-color-bg-sunken); --bs-btn-hover-border-color: var(--kai-color-border-strong);
+  --bs-btn-active-color: var(--kai-color-text-default); --bs-btn-active-bg: var(--kai-color-bg-sunken); border-radius: var(--kai-radius-control); }
+/* Bootstrap as built into LeptonX Lite 6 is light-only: cards, fields, check boxes, dropdowns, tables and modals carry fixed greys. */
+.card { --bs-card-color: var(--kai-color-text-default); color: var(--bs-card-color) !important; /* vendor rule is !important */ }
+.card .card-title, .content-header-title { color: var(--kai-color-text-default); }
+.form-control, .form-select { color: var(--kai-color-text-default); background-color: var(--kai-color-bg-surface); }
+.form-control::placeholder { color: var(--kai-color-text-muted); }
+.input-group-text { color: var(--kai-color-text-muted); background-color: var(--kai-color-bg-sunken); border-color: var(--kai-color-border-strong); }
+/* Fields: the vendor's focus (#e7e9ec border, no shadow) left no indicator; KAI's focus ring replaces it. */
+:is(.form-control, .form-select):focus { border-color: var(--kai-color-border-strong); box-shadow: none; }
+:is(.form-control, .form-select):focus-visible { outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: 2px; }
+/* Check boxes: the vendor sets these with !important (pink when checked); same selectors plus !important, later. */
+.form-check-input { background-color: var(--kai-color-bg-surface); border-color: var(--kai-color-border-strong) !important; }
+.form-check-input:checked, .form-check-input[type=checkbox]:indeterminate { background-color: var(--kai-color-action-primary) !important; border-color: var(--kai-color-action-primary) !important; }
+.form-check-input:focus-visible { outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: 2px; box-shadow: none; }
+/* Dark primary actions are light, so the check mark takes text.on-action of the mode (Bootstrap draws it white): #0C1013 in dark,
+   #000000 in dark-hc. A data URI cannot read a token; check-adapters compares these values with the tokens. */
+:root[data-kai-theme="dark"] .form-check-input:checked[type=checkbox] { --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230C1013' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e"); }
+:root[data-kai-theme="dark-hc"] .form-check-input:checked[type=checkbox] { --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e"); }
+.dropdown-menu { --bs-dropdown-color: var(--kai-color-text-default); --bs-dropdown-bg: var(--kai-color-bg-surface); --bs-dropdown-border-color: var(--kai-color-border-strong);
+  --bs-dropdown-divider-bg: var(--kai-color-border-subtle); --bs-dropdown-link-color: var(--kai-color-text-default); --bs-dropdown-link-hover-color: var(--kai-color-text-default);
+  --bs-dropdown-link-hover-bg: var(--kai-color-bg-sunken); --bs-dropdown-link-active-color: var(--kai-color-text-default); --bs-dropdown-link-active-bg: var(--kai-color-selection-bg);
+  --bs-dropdown-border-radius: var(--kai-radius-card); box-shadow: var(--kai-shadow-raised); }
+/* Bootstrap modals (tenant switch, abp.ModalManager forms): the vendor fixes them light, with a #686b6e backdrop that greyed dark
+   pages and a close icon at 0.5 opacity with no focus indicator. KAI's overlay rule (ADR 0014): surface, strong border, the
+   overlay shadow (none in high contrast), dialog radius; the backdrop matches DevExtreme's shader in kai-devextreme.css. */
+.modal { --bs-modal-color: var(--kai-color-text-default); --bs-modal-bg: var(--kai-color-bg-surface); --bs-modal-border-color: var(--kai-color-border-strong);
+  --bs-modal-border-width: 1px; --bs-modal-border-radius: var(--kai-radius-dialog); --bs-modal-inner-border-radius: calc(var(--kai-radius-dialog) - 1px);
+  --bs-modal-box-shadow: var(--kai-shadow-overlay); --bs-modal-header-border-color: var(--kai-color-border-subtle); --bs-modal-footer-border-color: var(--kai-color-border-subtle); }
+.modal-content { box-shadow: var(--kai-shadow-overlay); }
+.modal-header :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) { color: var(--kai-color-text-default); font: var(--kai-type-title-font); }
+.modal-backdrop { --bs-backdrop-bg: rgb(1, 50, 75); --bs-backdrop-opacity: 0.32; }
+:root[data-kai-theme^="dark"] .modal-backdrop, :root[data-kai-theme$="-hc"] .modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: 0.6; }
+/* Close button: the icon is redrawn as a mask in currentColor so it follows the text tokens; hover and pressed tint it like the
+   editor buttons of kai-devextreme.css; the button keeps KAI's focus ring. */
+.btn-close { --bs-btn-close-bg: none; color: var(--kai-color-text-muted); border-radius: var(--kai-radius-control); opacity: 1; }
+.btn-close::before { content: ""; display: block; width: 1em; height: 1em; background-color: currentColor;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em no-repeat; }
+.btn-close:is(:hover, :focus, :active, :not(:disabled):not(.disabled):active) { color: var(--kai-color-text-default); opacity: 1; }
+.btn-close:hover { background-color: var(--kai-color-bg-sunken); }
+.btn-close:active { background-color: var(--kai-color-selection-bg); }
+.btn-close:focus-visible { outline: var(--kai-border-width-focus) solid var(--kai-color-focus-ring); outline-offset: 2px; box-shadow: none; }
+.btn-close:disabled { opacity: 0.4; }
+:root[data-kai-theme$="-hc"] :is(.btn-close, .form-control, .form-select, .form-check-input):focus-visible { outline-width: var(--kai-border-width-focus-hc); }
+:root[data-kai-theme$="-hc"] .btn-close:is(:hover, :active):not(:focus-visible) { box-shadow: inset 0 0 0 1px var(--kai-color-text-default); }
+.table { --bs-table-color: var(--kai-color-text-default); --bs-table-bg: transparent; --bs-table-border-color: var(--kai-color-border-subtle); }
+.table thead th { color: var(--kai-color-text-muted); }
+/* The vendor greys every cell, and odd and even rows again with :nth-of-type (higher specificity), all !important;
+   :nth-of-type(n) matches every row at that specificity and comes later. */
+.table.table-striped > tbody > tr:nth-of-type(n) > td, .table.table-bordered > tbody > tr:nth-of-type(n) > td { color: var(--kai-color-text-default) !important; /* vendor rule is !important */ }
+:root { --bs-code-color: var(--kai-color-text-default); }
+/* Bootstrap 5.3 colours links and .text-body through *-rgb variables the mapping cannot set (tokens have no r, g, b triplets), so
+   links stayed Bootstrap blue (#355dff). Restated from the mapped colours; :where() keeps the vendor specificity so classed links
+   (.btn, .nav-link, .dropdown-item) keep their own colours. Scoped to ABP's page layouts: outside them (the KAI web sample loads this
+   file without Bootstrap) an unlayered rule would beat KAI's own layered link styles. */
+:where(.abp-application-layout, .abp-account-layout) a { color: color-mix(in srgb, var(--bs-link-color) calc(var(--bs-link-opacity, 1) * 100%), transparent); }
+:where(.abp-application-layout, .abp-account-layout) a:hover { color: color-mix(in srgb, var(--bs-link-hover-color) calc(var(--bs-link-opacity, 1) * 100%), transparent); }
+.text-body { color: color-mix(in srgb, var(--bs-body-color) calc(var(--bs-text-opacity, 1) * 100%), transparent) !important; /* vendor rule is !important */ }
+/* Breadcrumb and footer-bar copyright: the vendor's #686b6e at 0.8 opacity is 2.7-3.5:1 on dark canvases. */
+.lpx-breadcrumb, .lpx-breadcrumb-separator { color: var(--kai-color-text-muted); }
+.lpx-breadcrumb-item.active { color: var(--kai-color-text-default); }
+.lpx-footbar-container .lpx-footbar .lpx-footbar-copyright, .lpx-footbar-container .lpx-footbar .lpx-footbar-copyright span { color: var(--kai-color-text-muted); opacity: 1; }
+.pagination { --bs-pagination-color: var(--kai-color-text-default); --bs-pagination-bg: transparent; --bs-pagination-border-color: var(--kai-color-border-subtle);
+  --bs-pagination-disabled-color: var(--kai-color-text-disabled); --bs-pagination-disabled-bg: transparent; }
+/* Vendor rules below are !important (pink); same selectors, later. The current page is a filled chip, never colour of text alone. */
+.pagination .page-item .page-link:hover, .pagination .page-item .page-link:focus, .pagination .page-item .page-link:active { color: var(--kai-color-text-link) !important; }
+.pagination .page-item.active .page-link { color: var(--kai-color-text-on-action) !important; background-color: var(--kai-color-action-primary) !important; }
+
+/* ==== Dark sidebar, "semi-dark" (ADR 0023) ========================================================================
+   <html data-kai-sidebar="dark"> on a light page: the desktop side menu (.lpx-sidebar-container: lockup, menu filter, menu and the
+   app's sidebar footer) uses KAI's dark token values, dark-hc when the page is light-hc; the top bar, toolbars, content, dialogs and
+   dropdowns keep the page mode. The values come from kai-leptonx-lite-sidebar.css (generated from the tokens); the rules above read
+   tokens, so they follow inside the side menu. The mobile navbar is a top bar and keeps the page mode. In a dark page nothing changes. */
+:root[data-kai-sidebar="dark"] .lpx-sidebar-container { background-color: var(--kai-color-bg-surface); color: var(--kai-color-text-muted); }
+:root[data-kai-sidebar="dark"]:is([data-kai-theme="light"], [data-kai-theme="light-hc"]) .lpx-sidebar-container { color-scheme: dark; }
+@media (not (prefers-color-scheme: dark)) { :root[data-kai-sidebar="dark"]:not([data-kai-theme]) .lpx-sidebar-container { color-scheme: dark; } }
