@@ -1,7 +1,7 @@
-# KAI brand assets · identity-v2.0.0
+# KAI brand assets · identity-v2.1.0
 
 Official logo, app icon, favicon, token and template files for **KAI**, the B2B AI operational platform by KUEM.
-Read `guidelines/KAI-brand-guidelines-identity-v2.0.0.pdf` before using any file.
+Read `guidelines/KAI-brand-guidelines-identity-v2.1.0.pdf` before using any file.
 
 | Folder | Contents |
 | --- | --- |
